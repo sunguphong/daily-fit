@@ -1,0 +1,1730 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E0E0D">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>The Daily Fit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..800&family=Montserrat:wght@400;500;600&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --paper:#0A0A09; --card:#131311; --card2:#1B1916; --ink:#F3EFE7; --ink2:#C6C0B6; --muted:#878075;
+  --line:#26231F; --line2:#3A352D; --accent:#D1AE70; --accent-soft:#1E1810; --danger:#E58472; --ok:#8CCB9E;
+  --glass:rgba(10,10,9,.88); --slot-dash:#3B362E;
+  --gold:linear-gradient(100deg,#8E6B3A 0%,#D4AF6E 22%,#FFF0C9 40%,#E2C489 55%,#A8803F 78%,#E9CF98 100%);
+  --display:"Bodoni Moda","Nanum Myeongjo",serif;
+  --serif:"Nanum Myeongjo","Bodoni Moda",serif;
+  --label:"Montserrat","Noto Sans KR",sans-serif;
+  --sans:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:300;font-size:15px;line-height:1.7;
+  min-height:100dvh;padding-bottom:calc(78px + env(safe-area-inset-bottom));
+  background-image:radial-gradient(110% 55% at 50% -8%,rgba(209,174,112,.13),transparent 62%);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.06;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px}
+
+/* gold foil text */
+.mast h1 span,.wx-temp,.cover-score span,.stats b,.look-h em,.list li::before{
+  background:var(--gold);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:-220% 0}}
+
+/* masthead */
+.topline{display:flex;justify-content:space-between;font-family:var(--label);font-size:9px;letter-spacing:.32em;color:var(--muted);padding-top:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.mast{text-align:center;padding:20px 0 16px}
+.mast .kicker{font-family:var(--display);font-style:italic;font-size:15px;color:var(--accent)}
+.mast h1{font-family:var(--display);font-weight:400;font-size:clamp(30px,9vw,44px);line-height:1;letter-spacing:.01em;margin:10px 0 0;color:var(--ink2)}
+.mast h1 em{font-style:italic}
+.mast h1 span{display:block;font-weight:800;font-size:clamp(96px,30vw,150px);letter-spacing:-.02em;line-height:.82;margin-top:2px}
+.mast .date{font-family:var(--label);font-size:10px;letter-spacing:.44em;color:var(--ink2);text-transform:uppercase;margin-top:14px}
+.ticker{border-top:1px solid var(--accent);border-bottom:1px solid var(--accent);overflow:hidden;white-space:nowrap;background:var(--accent-soft)}
+.ticker-in{display:inline-block;padding:9px 0;font-family:var(--label);font-size:10px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);animation:tick 40s linear infinite}
+.ticker-in span{margin:0 16px}
+.ticker-in i{font-style:normal;color:var(--ink2);font-size:9px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* sections */
+.view,#sheetBody{counter-reset:sec}
+.sec{padding:44px 0 6px;counter-increment:sec}
+.sec.nocount{counter-increment:none}
+.eyebrow{font-family:var(--label);font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--accent);font-weight:500;display:flex;align-items:center;gap:12px}
+.sec>.eyebrow::before,.sec-head .eyebrow::before{content:counter(sec,decimal-leading-zero);font-family:var(--display);font-style:italic;font-size:26px;letter-spacing:0;color:var(--ink);font-weight:400;line-height:1}
+.sec>.eyebrow::after,.sec-head .eyebrow::after{content:"";flex:1;height:1px;background:var(--line2)}
+.h2{font-family:var(--serif);font-size:27px;font-weight:800;letter-spacing:-.03em;line-height:1.3;margin:12px 0 20px}
+.rule{height:1px;background:var(--line2);margin:30px 0}
+.sub-label{font-family:var(--label);font-size:9.5px;letter-spacing:.3em;color:var(--muted);margin:22px 0 10px;text-transform:uppercase}
+.sec-head{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.sec-head .eyebrow{flex:1}
+.link-btn{font-family:var(--label);font-size:10px;letter-spacing:.2em;color:var(--accent);border-bottom:1px solid var(--accent);padding-bottom:2px;text-transform:uppercase}
+
+/* weather — cover story */
+.wx{margin-top:24px;background:linear-gradient(155deg,var(--card2),var(--card) 60%);border:1px solid var(--line2);padding:22px 20px 18px;position:relative;overflow:hidden}
+.wx::after{content:"";position:absolute;inset:6px;border:1px solid rgba(209,174,112,.16);pointer-events:none}
+.wx-top{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative;z-index:1}
+.loc-toggle{display:flex;border:1px solid var(--line2);font-size:11px}
+.loc-toggle button{padding:6px 11px;color:var(--muted);transition:all .3s var(--ease)}
+.loc-toggle button.on{background:var(--accent);color:#120E08;font-weight:500}
+.wx-main{display:flex;align-items:flex-end;gap:16px;margin-top:14px}
+.wx-temp{font-family:var(--display);font-size:112px;line-height:.8;font-weight:400;letter-spacing:-.04em}
+.wx-temp sup{font-size:38px;vertical-align:top;position:relative;top:4px}
+.wx-sky{font-family:var(--serif);font-size:21px;font-weight:800}
+.wx-feel{font-size:12px;color:var(--muted)}
+.wx-grid{display:grid;grid-template-columns:repeat(4,1fr);margin-top:20px;border-top:1px solid var(--line2)}
+.wx-grid div{padding:12px 0 0;text-align:center}
+.wx-grid div+div{border-left:1px solid var(--line2)}
+.wx-grid b{display:block;font-family:var(--display);font-size:27px;font-weight:500;line-height:1.15}
+.wx-grid span{font-size:10.5px;letter-spacing:.06em;color:var(--muted)}
+.wx-tips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tag{font-size:12px;padding:5px 12px;border:1px solid rgba(209,174,112,.4);color:var(--accent);border-radius:999px}
+.wx-sub{font-size:12px;color:var(--ink2);margin-top:12px}
+.wx-skel{color:var(--muted);font-size:13px;padding:30px 0;text-align:center}
+
+/* chips & segments */
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:9px 17px;border:1px solid var(--line2);font-size:13px;color:var(--ink2);border-radius:999px;transition:all .3s var(--ease)}
+.chip.on{background:var(--gold);background-size:220% 100%;color:#140F08;border-color:transparent;font-weight:500}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line2);margin-bottom:14px}
+.seg button{padding:12px;font-size:13px;color:var(--muted);transition:all .3s var(--ease)}
+.seg button.on{background:var(--ink);color:var(--paper);font-weight:500}
+
+/* upload frames */
+.slots{display:grid;gap:10px}
+.slots.parts{grid-template-columns:1fr 1fr}
+.slot{background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden;aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;transition:border-color .3s}
+.slots.full .slot{aspect-ratio:4/5}
+.slots.parts .slot:last-child{grid-column:span 2;aspect-ratio:2/1}
+.slot::before,.slot::after{content:"";position:absolute;width:20px;height:20px;border:solid var(--accent);z-index:3;pointer-events:none}
+.slot::before{top:10px;left:10px;border-width:1px 0 0 1px}
+.slot::after{bottom:10px;right:10px;border-width:0 1px 1px 0}
+.slot .lbl{font-family:var(--serif);font-weight:800;font-size:19px}
+.slot .btns{display:flex;gap:6px}
+.slot .btns label{font-size:12px;padding:8px 15px;border:1px solid var(--line2);cursor:pointer;letter-spacing:.04em}
+.slot .btns label.primary{background:var(--ink);color:var(--paper);border-color:var(--ink);font-weight:500}
+.slot input{display:none}
+.slot img.pv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:fade .6s var(--ease)}
+.slot.has{border-color:var(--accent)}
+.slot .x{position:absolute;top:10px;right:10px;width:32px;height:32px;background:rgba(10,10,9,.75);color:#fff;font-size:17px;line-height:32px;text-align:center;z-index:4}
+.slot .ftag{position:absolute;right:0;bottom:0;background:rgba(10,10,9,.82);color:var(--ok);font-size:11px;padding:5px 10px;z-index:4}
+.slot .ftag.warn{color:var(--accent)}
+.slot img.pv{cursor:crosshair}
+.slot .tagl{position:absolute;left:0;bottom:0;background:var(--accent);color:#120E08;font-family:var(--label);font-size:10px;font-weight:600;letter-spacing:.16em;padding:5px 12px;z-index:4}
+
+/* buttons */
+.cta{position:relative;overflow:hidden;display:block;width:100%;margin-top:20px;padding:19px;background:var(--gold);background-size:220% 100%;animation:shine 9s linear infinite;
+  color:#140F08;font-family:var(--label);font-weight:600;font-size:13px;letter-spacing:.3em;text-transform:uppercase;transition:opacity .3s,transform .2s}
+.cta::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:sweep 4s ease-in-out infinite}
+@keyframes sweep{0%,62%{left:-60%}100%{left:130%}}
+.cta:active{transform:scale(.99)}
+.cta:disabled{opacity:.25;animation:none}
+.cta:disabled::after{display:none}
+.cta.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2);animation:none;cursor:pointer}
+.cta.ghost::after{display:none}
+.cta.sm{padding:12px 20px;font-size:11px;margin:0 auto;width:auto;display:inline-block}
+.hint{font-size:12px;color:var(--muted);margin-top:10px;text-align:center}
+
+/* result — magazine cover */
+.cover{position:relative;margin:24px -20px 0;aspect-ratio:4/5;overflow:hidden;background:var(--card)}
+@media (min-width:600px){.cover{margin:24px 0 0}}
+.cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:kb 10s var(--ease) forwards}
+@keyframes kb{to{transform:scale(1)}}
+.cover-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,0) 28%,rgba(0,0,0,0) 46%,rgba(0,0,0,.88) 100%)}
+.cover-top{position:absolute;top:18px;left:0;right:0;text-align:center}
+.cover-top .cm{font-family:var(--display);font-weight:800;font-size:38px;color:#fff;line-height:1;letter-spacing:-.01em}
+.cover-top .cm em{font-weight:400;font-size:.55em;vertical-align:.4em;margin-right:4px}
+.cover-top .cd{font-family:var(--label);font-size:9px;letter-spacing:.34em;color:rgba(255,255,255,.82);margin-top:8px;text-transform:uppercase}
+.cover-bottom{position:absolute;left:20px;right:20px;bottom:16px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.cover-score{font-family:var(--display);font-weight:500;font-size:150px;line-height:.78;letter-spacing:-.05em}
+.cover-side{text-align:right;color:#fff;padding-bottom:6px}
+.cover-side .cg{font-family:var(--label);font-size:8.5px;letter-spacing:.36em;color:rgba(255,255,255,.7)}
+.cover-side .cgv{font-family:var(--display);font-style:italic;font-size:26px;line-height:1.1;color:var(--accent)}
+.cover-side .c100{font-family:var(--label);font-size:10px;letter-spacing:.3em;color:rgba(255,255,255,.7);margin-top:4px}
+.headline{font-family:var(--serif);font-weight:800;font-size:21px;line-height:1.6;text-align:center;margin:30px 4px 0;letter-spacing:-.02em}
+.headline::before{content:"“";display:block;font-family:var(--display);font-size:64px;line-height:.6;color:var(--accent);margin-bottom:6px}
+.res-photos{display:flex;gap:6px;margin-top:20px;justify-content:center}
+.res-photos img{height:110px;width:auto;object-fit:cover;border:1px solid var(--line2)}
+.detected{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:14.5px}
+.detected dt{font-size:11px;letter-spacing:.14em;color:var(--muted);padding-top:3px}
+.palette{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.sw{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ink2)}
+.sw i{width:22px;height:22px;border-radius:50%;border:1px solid var(--line2);display:inline-block}
+.cats{display:grid;gap:10px}
+.cat{background:var(--card);border:1px solid var(--line);padding:16px 18px}
+.cat-h{display:flex;justify-content:space-between;align-items:baseline}
+.cat-h b{font-family:var(--serif);font-size:16px;font-weight:800}
+.cat-h span{font-family:var(--display);font-style:italic;font-size:36px;font-weight:500;line-height:1;color:var(--accent)}
+.bar{height:2px;background:var(--line2);margin:10px 0}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width 1.3s var(--ease)}
+.cat p{font-size:13.5px;color:var(--ink2)}
+.list{list-style:none;counter-reset:n}
+.list li{counter-increment:n;padding:14px 0 14px 44px;position:relative;border-bottom:1px solid var(--line);font-size:14.5px}
+.list li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:8px;font-family:var(--display);font-style:italic;font-size:28px;font-weight:500}
+.list.minus li::before{background:none;-webkit-text-fill-color:var(--ink2);color:var(--ink2)}
+.swap{background:linear-gradient(150deg,#251C10,#100D09 70%);border:1px solid var(--accent);padding:28px 22px;position:relative}
+.swap .h2{margin:10px 0 0}
+.swap-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin:18px 0 14px;font-family:var(--serif);font-weight:800;font-size:16px}
+.swap-row .arrow{font-family:var(--display);font-style:italic;font-size:36px;color:var(--accent)}
+.swap-row .from{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+.swap p{font-size:13.5px;color:var(--ink2)}
+
+/* looks */
+.looks{display:grid;gap:16px}
+.look{background:var(--card);border:1px solid var(--line);padding:20px;animation:up .6s var(--ease) both}
+.look:nth-child(2){animation-delay:.08s}.look:nth-child(3){animation-delay:.16s}
+.look.best{border-color:var(--accent);box-shadow:0 24px 60px -28px rgba(209,174,112,.45)}
+.look-h{display:flex;flex-direction:column;gap:4px;margin-bottom:14px}
+.look-h em{font-family:var(--display);font-style:italic;font-size:30px;line-height:1;font-weight:500}
+.look-h b{font-family:var(--serif);font-size:19px;font-weight:800;letter-spacing:-.02em}
+.board{margin:0 -20px 16px;background:linear-gradient(160deg,#EAE4D9,#D9D1C3);aspect-ratio:240/200;position:relative;overflow:hidden}
+.board svg{width:100%;height:100%;display:block}
+.board::after{content:"FLAT LAY · ILLUSTRATION";position:absolute;right:10px;bottom:8px;font-family:var(--label);font-size:8px;letter-spacing:.28em;color:rgba(20,15,8,.45)}
+.look dl{display:grid;grid-template-columns:56px 1fr;gap:6px 12px;font-size:14px}
+.look dt{font-size:11px;letter-spacing:.1em;color:var(--muted);padding-top:2px}
+.look dd a{text-decoration:none;border-bottom:1px solid var(--line2)}
+.look dd a::after{content:" ↗";font-size:11px;color:var(--accent)}
+.look .why{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2)}
+.look .why::before{content:"WHY — ";font-family:var(--label);font-size:9.5px;letter-spacing:.24em;color:var(--accent);font-weight:600}
+
+/* today's pick + panel */
+.rec-brief{font-family:var(--serif);font-weight:800;font-size:19px;line-height:1.65;margin-bottom:20px;padding-left:16px;border-left:2px solid var(--accent);letter-spacing:-.02em}
+.rec-tip{margin-top:14px;font-size:13px;color:var(--ink2);padding:14px 16px;border:1px solid rgba(209,174,112,.35);background:var(--accent-soft)}
+.rec-tip::before{content:"TIP — ";font-family:var(--label);font-size:9.5px;letter-spacing:.24em;color:var(--accent);font-weight:600}
+.rec-empty{background:var(--card);border:1px solid var(--line);padding:26px 18px;text-align:center}
+.rec-empty p{font-size:13px;color:var(--muted);margin-bottom:14px}
+.rec-loading{background:var(--card);border:1px solid var(--line);padding:30px 0;text-align:center;color:var(--muted);font-size:13px}
+.ring-sm{width:30px;height:30px;border:1px solid var(--line2);border-top-color:var(--accent);border-radius:50%;animation:spin 1.1s linear infinite;margin:0 auto 12px}
+.talk{display:grid;grid-template-columns:78px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);animation:up .6s var(--ease) both}
+.talk .who{font-family:var(--label);font-size:8px;letter-spacing:.26em;color:var(--muted);padding-top:2px;line-height:1.6}
+.talk .who b{display:block;font-family:var(--serif);font-size:14px;font-weight:800;color:var(--ink);letter-spacing:0}
+.talk.designer .who b{color:var(--accent)}
+.talk p{font-size:14.5px;line-height:1.7}
+.talk.designer p{font-family:var(--serif);font-weight:700;font-size:15.5px}
+
+
+/* AI look photos */
+.photo-slot{position:relative;margin:0 -20px 16px;min-height:56px;background:linear-gradient(160deg,#EAE4D9,#D9D1C3)}
+.photo-slot .board{margin:0}
+.gen-btn{position:absolute;left:12px;bottom:10px;z-index:2;display:flex;align-items:center;gap:8px;background:rgba(10,10,9,.86);color:var(--accent);border:1px solid var(--accent);font-size:12px;padding:8px 14px;letter-spacing:.04em}
+.ring-xs{width:12px;height:12px;border:1px solid rgba(209,174,112,.3);border-top-color:var(--accent);border-radius:50%;animation:spin 1s linear infinite;display:inline-block}
+.gen-photo{width:100%;display:block;animation:fade .8s var(--ease)}
+.gen-badge{position:absolute;right:10px;bottom:8px;font-family:var(--label);font-size:8px;letter-spacing:.28em;color:#fff;background:rgba(0,0,0,.45);padding:3px 7px}
+
+/* style guide */
+.gcard{display:grid;grid-template-columns:44% 1fr;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);margin-bottom:14px;animation:up .6s var(--ease) both;overflow:hidden;transition:border-color .3s}
+.gcard:hover{border-color:var(--accent)}
+.gc-cover{background:linear-gradient(160deg,#EAE4D9,#D9D1C3);display:flex;align-items:center;min-height:150px}
+.gc-cover .board{margin:0;width:100%;background:none}
+.gc-cover .board::after,.mini .board::after{display:none}
+.gc-swatches{display:grid;grid-template-columns:repeat(2,1fr);width:100%;height:100%}
+.gc-swatches i{display:block;min-height:38px}
+.gc-swatches i:first-child{grid-column:span 2}
+.gc-body{padding:16px 16px 14px;display:flex;flex-direction:column;gap:4px}
+.gc-body em{font-family:var(--display);font-style:italic;font-size:30px;line-height:1;background:var(--gold);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.gc-body .eyebrow{font-size:8.5px;letter-spacing:.24em}
+.gc-body b{font-family:var(--serif);font-weight:800;font-size:17px;line-height:1.35;letter-spacing:-.02em;margin-top:2px}
+.gc-body p{font-size:12px;color:var(--muted);line-height:1.5}
+.gc-more{margin-top:auto;padding-top:8px;font-family:var(--display);font-style:italic;font-size:13px;color:var(--accent)}
+.article-head{text-align:center;padding:34px 0 8px;border-bottom:1px solid var(--line2)}
+.article-head .eyebrow{justify-content:center}
+.art-en{font-family:var(--display);font-style:italic;font-size:24px;color:var(--accent);margin-top:14px}
+.art-title{font-family:var(--serif);font-weight:800;font-size:32px;line-height:1.25;letter-spacing:-.03em;margin:6px 0 8px}
+.art-sub{font-size:13px;color:var(--muted);margin-bottom:20px}
+.dropcap{margin-top:26px;font-size:15px;line-height:1.85;color:var(--ink2)}
+.dropcap::first-letter{float:left;font-family:var(--serif);font-weight:800;font-size:56px;line-height:.9;margin:6px 10px 0 0;color:var(--accent)}
+.list li b.pt{display:block;font-family:var(--serif);font-weight:800;font-size:16px;color:var(--ink);margin-bottom:3px}
+.cchips{display:flex;flex-wrap:wrap;gap:8px}
+.cchip{display:flex;align-items:center;gap:7px;padding:7px 13px 7px 8px;border:1px solid var(--line2);border-radius:999px;font-size:12.5px;color:var(--ink2);transition:all .3s var(--ease)}
+.cchip i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(255,255,255,.2)}
+.cchip.on{border-color:var(--accent);color:var(--ink);background:var(--accent-soft)}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini{background:var(--card);border:1px solid var(--line);animation:up .5s var(--ease) both}
+.mini .board{margin:0}
+.mini b{display:block;padding:8px 10px;font-size:13px;font-weight:500}
+.pairs{display:grid;gap:8px}
+.pair{display:grid;grid-template-columns:24px 1fr;grid-template-rows:13px 17px;column-gap:14px;align-items:center;padding:10px 12px;background:var(--card);border:1px solid var(--line)}
+.pair i{display:block;width:24px;height:100%;border:1px solid rgba(255,255,255,.12)}
+.pair i:nth-child(1){grid-row:1;grid-column:1}
+.pair i:nth-child(2){grid-row:2;grid-column:1}
+.pair>span{grid-row:1/3;grid-column:2;font-size:13.5px}
+.pair em{display:block;font-style:normal;font-size:12px;color:var(--muted)}
+.pairs.avoid .pair{border-color:rgba(229,132,114,.3)}
+.pairs.avoid b{color:var(--danger)}
+
+/* trends */
+.trends{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:26px}
+.tcard{background:var(--card);border:1px solid var(--line);padding:14px 14px 10px;min-width:0;animation:up .55s var(--ease) both}
+.tcard.wide{grid-column:span 2;border-color:var(--line2)}
+.tc-top{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.tc-label{font-family:var(--serif);font-weight:800;font-size:13.5px;white-space:nowrap}
+.tc-delta{font-size:10.5px;color:var(--muted);text-align:right}
+.tc-val{font-family:var(--display);font-size:34px;font-weight:500;line-height:1.1;margin:2px 0 6px}
+.tcard.wide .tc-val{font-size:46px}
+.tc-val small{font-family:var(--sans);font-size:11px;color:var(--muted);margin-left:8px;font-weight:400}
+.tc-chart{position:relative}
+.tc-chart svg{width:100%;height:auto;display:block;overflow:visible;touch-action:pan-y}
+.t-base{stroke:var(--line2);stroke-width:1}
+.t-avg{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 4;opacity:.6}
+.t-line{fill:none;stroke:#D1AE70;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.t-dot,.t-hover{fill:var(--card);stroke:#D1AE70;stroke-width:2}
+.t-xh{stroke:var(--ink2);stroke-width:1;opacity:.5}
+.t-lbl{font-size:9px;fill:var(--muted);font-family:"Montserrat",sans-serif;letter-spacing:.08em}
+.tc-tip{position:absolute;transform:translate(-50%,calc(-100% - 10px));background:var(--ink);color:var(--paper);font-size:11px;font-weight:500;padding:4px 8px;white-space:nowrap;pointer-events:none;z-index:2}
+.tc-note{font-size:11px;color:var(--muted);margin-top:4px}
+
+/* diary */
+.filters{display:flex;gap:22px;border-bottom:1px solid var(--line2);margin-bottom:18px}
+.filters button{padding:11px 0;font-size:13px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .3s}
+.filters button.on{color:var(--ink);border-color:var(--accent);font-weight:500}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.entry{text-align:left;background:var(--card);border:1px solid var(--line);animation:up .55s var(--ease) both;overflow:hidden}
+.entry .ph{aspect-ratio:3/4;background:var(--line);overflow:hidden;position:relative}
+.entry .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.entry:hover .ph img{transform:scale(1.05)}
+.entry .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.7))}
+.entry .sc{position:absolute;left:10px;bottom:6px;z-index:1;font-family:var(--display);font-style:italic;font-size:40px;font-weight:500;line-height:1;color:#fff}
+.entry .sc.best{color:var(--accent)}
+.entry .meta{padding:10px 12px 12px}
+.entry .meta b{font-family:var(--label);font-size:11px;letter-spacing:.2em;font-weight:500}
+.entry .meta span{display:block;font-size:11.5px;color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:60px 0;font-size:14px}
+.empty b{display:block;font-family:var(--serif);font-weight:800;color:var(--ink);font-size:19px;margin-bottom:6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line2);background:var(--card);margin-bottom:22px}
+.stats div{padding:16px 6px 12px;text-align:center}
+.stats div+div{border-left:1px solid var(--line2)}
+.stats b{display:block;font-family:var(--display);font-size:38px;font-weight:500;line-height:1.05}
+.stats span{font-size:10.5px;letter-spacing:.08em;color:var(--muted)}
+
+/* sheet */
+.sheet{position:fixed;inset:0;background:var(--paper);z-index:50;overflow-y:auto;transform:translateY(100%);transition:transform .5s var(--ease);padding-bottom:40px}
+.sheet.open{transform:none}
+.sheet-bar{position:sticky;top:0;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line2);z-index:5}
+.sheet-bar button{font-size:13px;letter-spacing:.06em}
+
+/* settings */
+.field{margin-bottom:16px}
+.field label{display:block;font-family:var(--label);font-size:9.5px;letter-spacing:.24em;color:var(--muted);margin-bottom:7px;text-transform:uppercase}
+.field input,.field select,.field textarea{width:100%;padding:13px;border:1px solid var(--line2);background:var(--card);font-size:15px;border-radius:0;-webkit-appearance:none;appearance:none}
+.field textarea{min-height:64px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.note{font-size:12px;color:var(--muted);line-height:1.65}
+.danger{color:var(--danger)}
+
+/* tabbar */
+.tabbar{position:fixed;left:0;right:0;bottom:0;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line2);z-index:40;padding-bottom:env(safe-area-inset-bottom)}
+.tabbar .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.tabbar button{position:relative;padding:12px 0 13px;font-family:var(--label);font-size:8.5px;letter-spacing:.32em;color:var(--muted);text-transform:uppercase;transition:color .3s}
+.tabbar button b{display:block;font-family:var(--serif);font-size:14px;letter-spacing:0;font-weight:700;text-transform:none;margin-bottom:2px;color:var(--ink2)}
+.tabbar button.on{color:var(--accent)}
+.tabbar button.on b{color:var(--ink);font-weight:800}
+.tabbar button.on::before{content:"";position:absolute;top:-1px;left:32%;right:32%;height:2px;background:var(--gold)}
+
+/* loading */
+.loading{position:fixed;inset:0;background:radial-gradient(80% 55% at 50% 42%,#1F1810,var(--paper));z-index:60;display:none;flex-direction:column;justify-content:center;align-items:center;gap:24px;text-align:center;padding:20px}
+.loading.on{display:flex;animation:fade .35s}
+.loading .ring{width:76px;height:76px;border:1px solid var(--line2);border-top-color:var(--accent);border-radius:50%;animation:spin 1.2s linear infinite}
+.loading p{font-family:var(--serif);font-weight:800;font-size:21px;min-height:1.6em;transition:opacity .4s;letter-spacing:-.02em}
+.loading small{font-family:var(--label);font-size:10px;color:var(--accent);letter-spacing:.24em}
+
+.toast{position:fixed;left:50%;bottom:calc(94px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:12px 20px;font-size:13px;font-weight:500;opacity:0;pointer-events:none;transition:all .35s var(--ease);z-index:70;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+.view{display:none}
+.view.on{display:block;animation:up .6s var(--ease)}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap topline"><span>Vol. 01</span><span id="issueNo">No. 001</span><span>Seoul · Dongtan</span></div>
+  <div class="wrap mast">
+    <div class="kicker">— the personal styling journal —</div>
+    <h1><em>The</em> Daily <span>FIT</span></h1>
+    <div class="date" id="mastDate"></div>
+  </div>
+  <div class="ticker"><div class="ticker-in" id="ticker"></div></div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ TODAY ============ -->
+  <section class="view on" id="view-today">
+    <div class="wx" id="wx"><div class="wx-skel">날씨를 불러오는 중…</div></div>
+
+    <div class="sec">
+      <div class="eyebrow">Occasion &amp; Condition</div>
+      <div class="h2">오늘의 자리와 컨디션</div>
+      <div class="chips" id="occasion"></div>
+      <div class="sub-label">오늘 컨디션</div>
+      <div class="chips" id="condition"></div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><div class="eyebrow">Today's Pick</div><button class="link-btn" id="recRefresh" hidden>다시 추천</button></div>
+      <div class="h2">오늘의 추천 코디</div>
+      <div id="rec"></div>
+    </div>
+
+    <div class="sec">
+      <div class="eyebrow">Today's Look</div>
+      <div class="h2">오늘의 착장</div>
+      <div class="seg" id="modeSeg">
+        <button data-mode="full" class="on">전신 한 장</button>
+        <button data-mode="parts">상의 · 하의 따로</button>
+      </div>
+      <div class="slots full" id="slots"></div>
+      <button class="cta" id="analyzeBtn" disabled>AI 코디 평가</button>
+      <p class="hint" id="analyzeHint">사진을 올리면 평가를 시작할 수 있어요</p>
+    </div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section class="view" id="view-result">
+    <div id="resultBody"></div>
+    <button class="cta ghost" id="againBtn" style="margin-top:28px">새 착장 평가하기</button>
+    <p class="hint">이 평가는 옷장 다이어리에 자동 저장되었습니다</p>
+  </section>
+
+  <!-- ============ DIARY ============ -->
+  <section class="view" id="view-diary">
+    <div class="sec">
+      <div class="eyebrow">Wardrobe Diary</div>
+      <div class="h2">옷장 다이어리</div>
+      <div class="stats" id="stats"></div>
+      <div id="trends"></div>
+      <div class="filters" id="diaryFilter">
+        <button data-f="all" class="on">전체 기록</button>
+        <button data-f="best">베스트 코디 (80+)</button>
+      </div>
+      <div id="diaryList"></div>
+    </div>
+  </section>
+
+  <!-- ============ GUIDE ============ -->
+  <section class="view" id="view-guide">
+    <div class="sec">
+      <div class="eyebrow">Style Guide</div>
+      <div class="h2">코디 정보</div>
+      <p class="note" style="margin:-8px 0 20px">40대 남성을 위한 스타일 가이드. 예시 코디는 ‘사진으로 보기’로 실제 착용 모습도 볼 수 있어요.</p>
+      <div id="guideList"></div>
+    </div>
+  </section>
+
+  <!-- ============ SETTINGS ============ -->
+  <section class="view" id="view-settings">
+    <div class="sec">
+      <div class="eyebrow">Settings</div>
+      <div class="h2">API 키</div>
+      <div class="field">
+        <label for="apiKey">Anthropic API Key</label>
+        <input id="apiKey" type="password" autocomplete="off" placeholder="sk-ant-...">
+      </div>
+      <div class="field">
+        <label for="model">분석 모델</label>
+        <select id="model">
+          <option value="claude-opus-5-5">Claude Opus 5.5 — 가장 정확 (기본)</option>
+          <option value="claude-sonnet-5-5">Claude Sonnet 5.5 — 빠르고 저렴</option>
+          <option value="claude-haiku-5-5">Claude Haiku 5.5 — 가장 저렴</option>
+        </select>
+      </div>
+      <button class="cta ghost" id="verifyKey" style="margin:0 0 8px">키 검증하기</button>
+      <p class="note" id="verifyResult" style="margin-bottom:10px"></p>
+      <div class="field" style="margin-top:22px">
+        <label for="gKey">Gemini API Key (코디 사진 생성용)</label>
+        <input id="gKey" type="password" autocomplete="off" placeholder="aistudio.google.com 에서 발급">
+      </div>
+      <div class="field">
+        <label for="gModel">사진 생성 모델</label>
+        <select id="gModel">
+          <option value="gemini-nano-banana-2.1">Nano Banana 2.1 — 기본 (추천)</option>
+          <option value="gemini-3.1-flash-lite-image">Nano Banana 2 Lite — 가장 저렴·빠름</option>
+          <option value="gemini-3-pro-image">Nano Banana Pro — 최고 품질</option>
+        </select>
+      </div>
+      <button class="cta ghost" id="verifyGKey" style="margin:0 0 8px">Gemini 키 검증하기</button>
+      <p class="note" id="verifyGResult" style="margin-bottom:10px"></p>
+      <p class="note">키는 이 기기 브라우저에만 저장되고 Anthropic API로만 전송됩니다. 다른 사람과 공유하는 기기에서는 쓰지 마세요.</p>
+
+      <div class="rule"></div>
+      <div class="eyebrow">Profile</div>
+      <div class="h2">내 정보</div>
+      <div class="row2">
+        <div class="field"><label for="pHeight">키 (cm)</label><input id="pHeight" inputmode="numeric"></div>
+        <div class="field"><label for="pWeight">몸무게 (kg)</label><input id="pWeight" inputmode="numeric"></div>
+      </div>
+      <div class="field"><label for="pAge">나이대</label><input id="pAge"></div>
+      <div class="field"><label for="pBody">체형 특징</label><textarea id="pBody"></textarea></div>
+      <div class="field"><label for="pStyle">선호 스타일</label><textarea id="pStyle"></textarea></div>
+      <div class="field"><label for="pWork">주 착용 상황</label><textarea id="pWork"></textarea></div>
+      <div class="field"><label for="pAvoid">피하고 싶은 것</label><textarea id="pAvoid"></textarea></div>
+      <button class="cta" id="saveSettings">저장</button>
+
+      <div class="rule"></div>
+      <div class="eyebrow">Backup</div>
+      <div class="h2">기록 백업</div>
+      <p class="note" style="margin-bottom:12px">다이어리는 이 브라우저에만 저장됩니다. 기기를 바꾸거나 브라우저 데이터를 지우기 전에 백업하세요.</p>
+      <div class="row2">
+        <button class="cta ghost" id="exportBtn" style="margin-top:0">내보내기</button>
+        <label class="cta ghost" style="margin-top:0;text-align:center">가져오기<input type="file" id="importInput" accept="application/json" hidden></label>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="sheet" id="sheet">
+  <div class="sheet-bar"><button id="sheetClose">← 닫기</button><button id="sheetDelete" class="danger">기록 삭제</button></div>
+  <div class="wrap" id="sheetBody"></div>
+</div>
+
+<div class="loading" id="loading">
+  <div class="ring"></div>
+  <p id="loadingText">실루엣을 읽는 중</p>
+  <small>보통 20~40초 정도 걸립니다</small>
+</div>
+<div class="toast" id="toast"></div>
+
+<nav class="tabbar"><div class="in">
+  <button data-tab="today" class="on"><b>오늘</b>Today</button>
+  <button data-tab="guide"><b>코디 정보</b>Guide</button>
+  <button data-tab="diary"><b>다이어리</b>Diary</button>
+  <button data-tab="settings"><b>설정</b>Settings</button>
+</div></nav>
+
+<script type="module">
+import Anthropic from "https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@1.1.0/+esm";
+
+/* ---------------- constants ---------------- */
+const LOCS = {
+  junggu:  { name: "서울 중구", lat: 37.5640, lon: 126.9975 },
+  dongtan: { name: "동탄",     lat: 37.2007, lon: 127.0730 },
+};
+const DAYS = ["일","월","화","수","목","금","토"];
+const DAYS_EN = ["SUN","MON","TUE","WED","THU","FRI","SAT"];
+const OCCASIONS = ["평일 출근", "주말 가족 외출", "저녁 약속", "기타"];
+const CONDITIONS = ["가뿐함", "보통", "피곤함", "추위를 탐"];
+const SPEAKERS = { designer: ["디자이너", "DESIGNER"], youtuber: ["유튜버", "YOUTUBER"], tiktoker: ["틱톡커", "TIKTOKER"] };
+const DEFAULT_PROFILE = {
+  age: "40대 남성", height: "175", weight: "75",
+  body: "배가 조금 나옴, 어깨 약간 넓음, 다리 짧은 편",
+  style: "깔끔한 캐주얼, 비즈니스 캐주얼, 미니멀",
+  work: "평일 출근(비즈니스 캐주얼이지만 다소 자유로운 분위기), 주말 가족 외출",
+  avoid: "너무 어려 보이는 옷, 화려한 패턴",
+};
+const SLOT_DEF = {
+  full:  [["full", "전신 사진"]],
+  parts: [["top", "상의"], ["bottom", "하의"], ["shoes", "신발 (선택)"]],
+};
+const CATS = [["color","색 조합"],["fit","핏"],["body","체형 보완"],["age","나이대 어울림"],["weather","날씨 적합도"]];
+
+/* ---------------- helpers ---------------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+};
+function toast(msg, ms = 2600) {
+  const t = $("#toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("on"), ms);
+}
+const now = new Date();
+const isWeekend = [0, 6].includes(now.getDay());
+const pad = n => String(n).padStart(2, "0");
+const dateKey = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+
+/* ---------------- IndexedDB (diary) ---------------- */
+let _db;
+function openDB() {
+  if (_db) return Promise.resolve(_db);
+  return new Promise((res, rej) => {
+    const r = indexedDB.open("daily-fit", 2);
+    r.onupgradeneeded = () => {
+      const d = r.result;
+      if (!d.objectStoreNames.contains("entries")) d.createObjectStore("entries", { keyPath: "id" });
+      if (!d.objectStoreNames.contains("photos")) d.createObjectStore("photos");
+    };
+    r.onsuccess = () => { _db = r.result; res(_db); };
+    r.onerror = () => rej(r.error);
+  });
+}
+const idb = {
+  async getPhoto(k) { const d = await openDB(); return new Promise((res, rej) => { const r = d.transaction("photos").objectStore("photos").get(k); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); },
+  async putPhoto(k, v) { const d = await openDB(); return new Promise((res, rej) => { const t = d.transaction("photos", "readwrite"); t.objectStore("photos").put(v, k); t.oncomplete = res; t.onerror = () => rej(t.error); }); },
+  async put(e) { const d = await openDB(); return new Promise((res, rej) => { const t = d.transaction("entries", "readwrite"); t.objectStore("entries").put(e); t.oncomplete = res; t.onerror = () => rej(t.error); }); },
+  async all() { const d = await openDB(); return new Promise((res, rej) => { const r = d.transaction("entries").objectStore("entries").getAll(); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); },
+  async del(id) { const d = await openDB(); return new Promise((res, rej) => { const t = d.transaction("entries", "readwrite"); t.objectStore("entries").delete(id); t.oncomplete = res; t.onerror = () => rej(t.error); }); },
+};
+
+/* ---------------- state ---------------- */
+const state = {
+  mode: "full",
+  images: {},                       // slot -> { data(base64), url(dataURL), thumb(dataURL) }
+  loc: isWeekend ? "dongtan" : "junggu",
+  occasion: isWeekend ? OCCASIONS[1] : OCCASIONS[0],
+  condition: LS.get("df_condition", { date: "" }).date === dateKey(now) ? LS.get("df_condition").value : "보통",
+  recLoading: false,
+  weather: {},                      // locKey -> weather object
+  diaryFilter: "all",
+  sheetId: null,
+};
+
+/* ---------------- weather (Open-Meteo) ---------------- */
+const SKY = c => c === 0 ? "맑음" : c <= 2 ? "구름 조금" : c === 3 ? "흐림" : c <= 48 ? "안개"
+  : c <= 57 ? "이슬비" : c <= 67 ? "비" : c <= 77 ? "눈" : c <= 82 ? "소나기" : c <= 86 ? "눈 소나기" : "뇌우";
+
+async function fetchWeather(key) {
+  const loc = LOCS[key];
+  const p = new URLSearchParams({
+    latitude: loc.lat, longitude: loc.lon, timezone: "Asia/Seoul", forecast_days: "1", wind_speed_unit: "ms",
+    current: "temperature_2m,apparent_temperature,wind_speed_10m,weather_code",
+    daily: "temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,precipitation_probability_max,wind_speed_10m_max,weather_code",
+    hourly: "temperature_2m,precipitation_probability",
+  });
+  const r = await fetch("https://api.open-meteo.com/v1/forecast?" + p);
+  if (!r.ok) throw new Error("weather " + r.status);
+  const j = await r.json();
+  const at = hr => {
+    const i = j.hourly.time.findIndex(t => t.endsWith(`T${pad(hr)}:00`));
+    return i < 0 ? null : { temp: j.hourly.temperature_2m[i], pop: j.hourly.precipitation_probability[i] };
+  };
+  const d = j.daily;
+  return {
+    loc: loc.name,
+    now: j.current.temperature_2m, feels: j.current.apparent_temperature, wind: j.current.wind_speed_10m, code: j.current.weather_code,
+    min: d.temperature_2m_min[0], max: d.temperature_2m_max[0],
+    feelsMin: d.apparent_temperature_min[0], feelsMax: d.apparent_temperature_max[0],
+    pop: d.precipitation_probability_max[0] ?? 0, windMax: d.wind_speed_10m_max[0], dayCode: d.weather_code[0],
+    morning: at(8), evening: at(19),
+  };
+}
+
+function weatherTips(w) {
+  const t = [], range = w.max - w.min;
+  if (range >= 10) t.push(`일교차 ${Math.round(range)}° · 레이어드`);
+  if (w.pop >= 50) t.push("비 예보 · 밝은 하의·스웨이드 주의");
+  else if (w.pop >= 30) t.push("비 가능성 · 접이식 우산");
+  if (w.windMax >= 7) t.push("강한 바람 · 방풍 아우터");
+  if (w.feelsMin <= 0) t.push("체감 영하 · 보온 아우터");
+  else if (w.feelsMax >= 28) t.push("더위 · 통기성 소재");
+  return t;
+}
+
+function weatherText(w) {
+  if (!w) return "날씨 정보 없음";
+  let s = `${w.loc}: 현재 ${w.now}°C(체감 ${w.feels}°C), 하늘 ${SKY(w.dayCode)}, 최저 ${w.min}° / 최고 ${w.max}° (일교차 ${(w.max - w.min).toFixed(1)}°), 체감 ${w.feelsMin}°~${w.feelsMax}°, 강수확률 최대 ${w.pop}%, 바람 최대 ${w.windMax}m/s`;
+  if (w.morning) s += `, 08시 ${w.morning.temp}°(강수 ${w.morning.pop}%)`;
+  if (w.evening) s += `, 19시 ${w.evening.temp}°(강수 ${w.evening.pop}%)`;
+  return s;
+}
+
+function renderTicker(w) {
+  const items = ["The Daily Fit"];
+  if (w) items.push(`${w.loc} ${Math.round(w.now)}°`, `Hi ${Math.round(w.max)}° · Lo ${Math.round(w.min)}°`, `Rain ${w.pop}%`, `Wind ${Math.round(w.windMax)} m/s`);
+  items.push(state.occasion, `컨디션 ${state.condition}`, "Dress Sharp, Age Well", "Editor's Pick Inside");
+  const one = items.map(t => `<span>${esc(t)}</span><i>✦</i>`).join("");
+  $("#ticker").innerHTML = one + one;
+}
+
+function renderWeather() {
+  renderTicker(state.weather[state.loc]);
+  const w = state.weather[state.loc];
+  const box = $("#wx");
+  const toggle = `<div class="loc-toggle">${Object.entries(LOCS).map(([k, l]) =>
+    `<button data-loc="${k}" class="${k === state.loc ? "on" : ""}">${l.name}</button>`).join("")}</div>`;
+  if (!w) {
+    box.innerHTML = `<div class="wx-top"><div class="eyebrow">Weather</div>${toggle}</div><div class="wx-skel">${state.weatherError ? "날씨를 불러오지 못했어요 · 탭해서 다시 시도" : "날씨를 불러오는 중…"}</div>`;
+    return;
+  }
+  const tips = weatherTips(w);
+  let sub = "";
+  if (!isWeekend && state.loc === "junggu" && state.weather.dongtan?.morning) {
+    const m = state.weather.dongtan.morning;
+    sub = `<div class="wx-sub">출근길 동탄 08시 ${Math.round(m.temp)}° · 강수 ${m.pop}%</div>`;
+  }
+  box.innerHTML = `
+    <div class="wx-top"><div class="eyebrow">Weather · ${esc(w.loc)}</div>${toggle}</div>
+    <div class="wx-main">
+      <div class="wx-temp">${Math.round(w.now)}<sup>°</sup></div>
+      <div><div class="wx-sky">${SKY(w.dayCode)}</div><div class="wx-feel">체감 ${Math.round(w.feels)}° · 지금 바람 ${w.wind}m/s</div></div>
+    </div>
+    <div class="wx-grid">
+      <div><b>${Math.round(w.min)}°</b><span>최저</span></div>
+      <div><b>${Math.round(w.max)}°</b><span>최고</span></div>
+      <div><b>${w.pop}%</b><span>강수확률</span></div>
+      <div><b>${Math.round(w.windMax)}</b><span>바람 m/s</span></div>
+    </div>
+    ${tips.length ? `<div class="wx-tips">${tips.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : ""}
+    ${sub}`;
+}
+
+async function loadWeather() {
+  state.weatherError = false;
+  renderWeather();
+  const keys = isWeekend ? [state.loc] : ["junggu", "dongtan"];
+  if (!keys.includes(state.loc)) keys.push(state.loc);
+  const results = await Promise.allSettled(keys.map(fetchWeather));
+  results.forEach((r, i) => { if (r.status === "fulfilled") state.weather[keys[i]] = r.value; });
+  if (!state.weather[state.loc]) state.weatherError = true;
+  renderWeather();
+}
+
+$("#wx").addEventListener("click", async e => {
+  const b = e.target.closest("[data-loc]");
+  if (b) {
+    state.loc = b.dataset.loc;
+    if (!state.weather[state.loc]) { renderWeather(); try { state.weather[state.loc] = await fetchWeather(state.loc); } catch { state.weatherError = true; } }
+    renderWeather(); updateAnalyzeBtn(); renderRec();
+  } else if (state.weatherError) loadWeather();
+});
+
+/* ---------------- occasion ---------------- */
+function renderOccasion() {
+  $("#occasion").innerHTML = OCCASIONS.map(o => `<button class="chip ${o === state.occasion ? "on" : ""}" data-o="${o}">${o}</button>`).join("");
+}
+$("#occasion").addEventListener("click", e => {
+  const b = e.target.closest("[data-o]"); if (!b) return;
+  state.occasion = b.dataset.o; renderOccasion(); updateAnalyzeBtn(); renderRec(); renderTicker(state.weather[state.loc]);
+});
+function renderCondition() {
+  $("#condition").innerHTML = CONDITIONS.map(o => `<button class="chip ${o === state.condition ? "on" : ""}" data-c="${o}">${o}</button>`).join("");
+}
+$("#condition").addEventListener("click", e => {
+  const b = e.target.closest("[data-c]"); if (!b) return;
+  state.condition = b.dataset.c; LS.set("df_condition", { date: dateKey(now), value: state.condition });
+  renderCondition(); renderRec(); renderTicker(state.weather[state.loc]);
+});
+
+/* ---------------- today's pick (text-only recommendation) ---------------- */
+const recKey = () => `${dateKey(now)}|${state.loc}|${state.occasion}|${state.condition}`;
+
+function renderRec() {
+  const box = $("#rec"), refresh = $("#recRefresh");
+  const cached = LS.get("df_rec2", null);
+  refresh.hidden = true;
+  if (state.recLoading) {
+    box.innerHTML = `<div class="rec-loading"><div class="ring-sm"></div>오늘 날씨와 컨디션에 맞춰 고르는 중…</div>`; return;
+  }
+  if (!LS.get("df_key", "")) {
+    box.innerHTML = `<div class="rec-empty"><p>API 키를 설정하면 매일 아침 날씨·컨디션에 맞춘 코디를 먼저 추천해 드려요</p><button class="cta sm" data-goto="settings">설정으로 가기</button></div>`; return;
+  }
+  if (cached?.key === recKey()) {
+    const r = cached.data;
+    refresh.hidden = false;
+    box.innerHTML = `<p class="rec-brief">${esc(r.briefing)}</p>${renderLooks(r.looks, true, "rec|" + recKey())}${r.tip ? `<div class="rec-tip">${esc(r.tip)}</div>` : ""}`;
+    hydratePhotos(box);
+    return;
+  }
+  box.innerHTML = `<div class="rec-empty"><p>${esc(LOCS[state.loc].name)} 날씨 · ${esc(state.occasion)} · 컨디션 ${esc(state.condition)} 기준으로 추천해 드릴게요</p><button class="cta sm" id="recGo">오늘의 추천 받기</button></div>`;
+}
+
+const REC_LINES_SYSTEM = () => `당신은 현재 한국 최고의 남성복 패션 디자이너이자, 40대 남성 고객을 전담하는 퍼스널 스타일리스트입니다. 아침에 고객이 옷을 고르기 전에 오늘 입을 옷을 먼저 제안합니다.
+
+${profileBlock()}
+
+[추천 원칙]
+- 날씨(기온·일교차·강수·바람·체감온도)를 반드시 반영합니다.
+- 컨디션을 반영합니다. 피곤함: 편안하지만 흐트러져 보이지 않는 소재와 핏(니트, 이지 슬랙스, 쿠셔닝 좋은 신발), 얼굴빛을 살리는 색. 가뿐함: 작은 포인트 하나를 더한 세련된 룩. 추위를 탐: 체감 기준보다 한 단계 따뜻하게, 이너 레이어 활용.
+- 40대 남성이 실제로 옷장에 있을 법한 현실적인 아이템을 색·소재·핏까지 구체적으로 씁니다. 너무 어려 보이는 아이템과 화려한 패턴은 피합니다.
+
+[출력]
+- briefing: 오늘 날씨와 컨디션을 엮은 1~2문장 아침 브리핑.
+- looks: 정확히 3세트. 첫 번째가 가장 추천하는 룩입니다. 아우터가 필요 없으면 "생략(이유)". reason은 한 줄.
+- tip: 오늘 꼭 챙길 실용 팁 한 줄(우산, 여벌 레이어, 신발 소재 등).
+${VISUAL_RULE}
+- 한국어 존댓말로 간결하게.`;
+
+async function fetchRec() {
+  if (!LS.get("df_key", "")) { renderRec(); return; }
+  if (!state.weather[state.loc]) { toast("날씨 정보를 불러온 뒤 추천할게요"); return; }
+  state.recLoading = true; renderRec();
+  try {
+    const { data } = await callClaude({
+      system: REC_LINES_SYSTEM(),
+      content: [{ type: "text", text: buildContextText() + "\n오늘 입을 코디를 추천해 주세요." }],
+      schema: REC_SCHEMA, effort: "low",
+    });
+    LS.set("df_rec2", { key: recKey(), data });
+  } catch (err) { toast(errMsg(err), 5000); console.error(err); }
+  finally { state.recLoading = false; renderRec(); }
+}
+$("#rec").addEventListener("click", e => {
+  if (e.target.closest("#recGo")) fetchRec();
+  const g = e.target.closest("[data-goto]"); if (g) go(g.dataset.goto);
+});
+$("#recRefresh").addEventListener("click", fetchRec);
+function autoRecOncePerDay() {
+  const cached = LS.get("df_rec2", null);
+  if (LS.get("df_key", "") && state.weather[state.loc] && !(cached?.key || "").startsWith(dateKey(now))) fetchRec();
+  else renderRec();
+}
+
+/* ---------------- face blur (MediaPipe Pose — 처음 업로드할 때만 불러옴) ---------------- */
+const MP = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.34";
+const POSE_MODEL = "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task";
+let _pose = null;
+function getPose() {
+  if (!_pose) _pose = (async () => {
+    const { FilesetResolver, PoseLandmarker } = await import(`${MP}/vision_bundle.mjs`);
+    const files = await FilesetResolver.forVisionTasks(`${MP}/wasm`);
+    return PoseLandmarker.createFromOptions(files, {
+      baseOptions: { modelAssetPath: POSE_MODEL, delegate: "CPU" }, runningMode: "IMAGE", numPoses: 4,
+    });
+  })().catch(e => { _pose = null; throw e; });
+  return _pose;
+}
+
+/* 포즈의 얼굴 점(코·눈·귀·입)으로 얼굴 영역(타원)을 계산 — 전신 사진의 작은 얼굴도 잡힘 */
+async function detectFaces(canvas) {
+  const res = (await getPose()).detect(canvas);
+  const W = canvas.width, H = canvas.height;
+  return (res.landmarks || []).map(lm => {
+    const P = i => ({ x: lm[i].x * W, y: lm[i].y * H });
+    const pts = [0, 2, 5, 7, 8, 9, 10].map(P);
+    const cx = pts.reduce((s, p) => s + p.x, 0) / pts.length;
+    const cy = pts.reduce((s, p) => s + p.y, 0) / pts.length;
+    const d = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+    const size = Math.max(d(P(7), P(8)), d(P(2), P(5)) * 2.4, d(P(11), P(12)) * 0.5, Math.min(W, H) * 0.03);
+    return { cx, cy: cy - size * 0.2, rx: size * 0.9, ry: size * 1.2 };
+  });
+}
+
+function blurFaces(src, faces) {
+  const c = document.createElement("canvas"); c.width = src.width; c.height = src.height;
+  const ctx = c.getContext("2d"); ctx.drawImage(src, 0, 0);
+  for (const f of faces) {
+    const m = f.rx * 0.6;
+    const x = Math.max(0, f.cx - f.rx - m), y = Math.max(0, f.cy - f.ry - m);
+    const w = Math.min(src.width - x, (f.rx + m) * 2), h = Math.min(src.height - y, (f.ry + m) * 2);
+    if (w < 2 || h < 2) continue;
+    // 1) 모자이크로 형태를 지우고  2) 지원되면 가우시안 블러로 부드럽게
+    const t = document.createElement("canvas");
+    t.width = Math.max(2, Math.round(w / 12)); t.height = Math.max(2, Math.round(h / 12));
+    const tc = t.getContext("2d"); tc.imageSmoothingQuality = "high";
+    tc.drawImage(src, x, y, w, h, 0, 0, t.width, t.height);
+    ctx.save();
+    ctx.beginPath(); ctx.ellipse(f.cx, f.cy, f.rx, f.ry, 0, 0, Math.PI * 2); ctx.clip();
+    ctx.imageSmoothingQuality = "high";
+    if (typeof ctx.filter === "string") ctx.filter = `blur(${Math.max(4, Math.round(f.rx / 4))}px)`;
+    ctx.drawImage(t, 0, 0, t.width, t.height, x, y, w, h);
+    ctx.restore();
+  }
+  return c;
+}
+
+function finalizeImage(im) {
+  const out = im.faces.length ? blurFaces(im.clean, im.faces) : im.clean;
+  const full = out.toDataURL("image/jpeg", 0.85);              // Claude로 전송 (블러된 사진)
+  const s = Math.min(1, 900 / Math.max(out.width, out.height));
+  const t = document.createElement("canvas");
+  t.width = Math.round(out.width * s); t.height = Math.round(out.height * s);
+  t.getContext("2d").drawImage(out, 0, 0, t.width, t.height);
+  return { ...im, url: full, data: full.split(",")[1], thumb: t.toDataURL("image/jpeg", 0.8) }; // 다이어리 저장용 (블러됨)
+}
+
+/* ---------------- upload ---------------- */
+async function fileToImages(file) {
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.src = url;
+  try { await img.decode(); } finally { URL.revokeObjectURL(url); }
+  const s = Math.min(1, 1280 / Math.max(img.naturalWidth, img.naturalHeight));
+  const clean = document.createElement("canvas");
+  clean.width = Math.round(img.naturalWidth * s); clean.height = Math.round(img.naturalHeight * s);
+  const ctx = clean.getContext("2d");
+  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, clean.width, clean.height);
+  ctx.drawImage(img, 0, 0, clean.width, clean.height);
+  let faces = [], detectFailed = false;
+  try { faces = await detectFaces(clean); } catch (e) { detectFailed = true; console.warn("face detect", e); }
+  return finalizeImage({ clean, faces, detectFailed });
+}
+
+function renderSlots() {
+  const box = $("#slots");
+  box.className = "slots " + state.mode;
+  box.innerHTML = SLOT_DEF[state.mode].map(([k, label]) => {
+    const im = state.images[k];
+    if (im?.pending) return `<div class="slot has" data-slot="${k}"><div class="ring-sm"></div><div class="note">얼굴을 찾아 가리는 중…</div></div>`;
+    const ftag = !im ? "" : im.faces.length ? `<span class="ftag">얼굴 블러 ✓</span>`
+      : k === "full" || k === "top" ? `<span class="ftag warn">${im.detectFailed ? "자동 블러 실패 · " : ""}얼굴을 탭해 가리기</span>` : "";
+    return `<div class="slot ${im ? "has" : ""}" data-slot="${k}">
+      ${im ? `<img class="pv" src="${im.url}" alt="${label} 미리보기" data-tap="${k}"><button class="x" data-clear="${k}" aria-label="삭제">×</button><span class="tagl">${label}</span>${ftag}` : `
+        <div class="lbl">${label}</div>
+        <div class="btns">
+          <label class="primary">촬영<input type="file" accept="image/*" capture="environment" data-in="${k}"></label>
+          <label>앨범<input type="file" accept="image/*" data-in="${k}"></label>
+        </div>`}
+    </div>`;
+  }).join("");
+  updateAnalyzeBtn();
+}
+
+function readySlots() {
+  return SLOT_DEF[state.mode].filter(([k]) => state.images[k]?.data);
+}
+
+function updateAnalyzeBtn() {
+  const ready = readySlots();
+  const ok = state.mode === "full" ? ready.length === 1 : ready.some(([k]) => k === "top" || k === "bottom");
+  $("#analyzeBtn").disabled = !ok;
+  $("#analyzeHint").textContent = ok ? `${ready.length}장 준비됨 · ${state.occasion} · ${LOCS[state.loc].name} 날씨 반영`
+    : state.mode === "full" ? "전신 사진을 올리면 평가를 시작할 수 있어요" : "상의 또는 하의 사진이 필요해요";
+}
+
+$("#slots").addEventListener("change", async e => {
+  const inp = e.target.closest("[data-in]"); if (!inp || !inp.files[0]) return;
+  const k = inp.dataset.in, file = inp.files[0];
+  state.images[k] = { pending: true }; renderSlots();
+  try {
+    state.images[k] = await fileToImages(file);
+    const im = state.images[k];
+    if (im.faces.length) toast(`얼굴 ${im.faces.length}곳을 블러 처리했어요 · 사진을 탭하면 블러 추가/제거`);
+    else if (k === "full" || k === "top") toast(im.detectFailed ? "자동 인식을 불러오지 못했어요. 얼굴을 탭해서 가려 주세요." : "얼굴을 찾지 못했어요. 사진에서 얼굴을 탭해 가려 주세요.", 4000);
+  } catch { delete state.images[k]; toast("이미지를 읽지 못했어요. 다른 사진으로 시도해 주세요."); }
+  renderSlots();
+});
+$("#slots").addEventListener("click", e => {
+  const x = e.target.closest("[data-clear]");
+  if (x) { delete state.images[x.dataset.clear]; renderSlots(); return; }
+  // 미리보기를 탭: 블러 안쪽이면 제거, 바깥이면 그 위치에 블러 추가
+  const pv = e.target.closest("[data-tap]"); if (!pv) return;
+  const k = pv.dataset.tap, im = state.images[k]; if (!im?.clean) return;
+  const r = pv.getBoundingClientRect(), W = im.clean.width, H = im.clean.height;
+  const sc = Math.max(r.width / W, r.height / H);
+  const px = (e.clientX - r.left - (r.width - W * sc) / 2) / sc, py = (e.clientY - r.top - (r.height - H * sc) / 2) / sc;
+  const hit = im.faces.findIndex(f => ((px - f.cx) / f.rx) ** 2 + ((py - f.cy) / f.ry) ** 2 <= 1);
+  const faces = [...im.faces];
+  if (hit >= 0) faces.splice(hit, 1);
+  else { const ry = faces[0]?.ry || Math.min(W, H) * (k === "full" ? 0.09 : 0.14); faces.push({ cx: px, cy: py, rx: ry * 0.78, ry }); }
+  state.images[k] = finalizeImage({ ...im, faces });
+  renderSlots();
+});
+$("#modeSeg").addEventListener("click", e => {
+  const b = e.target.closest("[data-mode]"); if (!b) return;
+  state.mode = b.dataset.mode;
+  document.querySelectorAll("#modeSeg button").forEach(x => x.classList.toggle("on", x === b));
+  renderSlots();
+});
+
+/* ---------------- Claude analysis ---------------- */
+const str = { type: "string" };
+const vItem = kinds => ({ type: "object", additionalProperties: false, required: ["kind", "hex"], properties: { kind: { type: "string", enum: kinds }, hex: str } });
+const VISUAL_SCHEMA = {
+  type: "object", additionalProperties: false, required: ["outer", "top", "bottom", "shoes"],
+  properties: {
+    outer: vItem(["none", "coat", "trench", "blazer", "jacket", "padding", "cardigan"]),
+    top: vItem(["shirt", "knit", "tshirt", "polo", "sweatshirt", "turtleneck"]),
+    bottom: vItem(["slacks", "jeans", "chino", "shorts"]),
+    shoes: vItem(["loafer", "derby", "sneaker", "boot"]),
+  },
+};
+const LOOK_SCHEMA = {
+  type: "object", additionalProperties: false,
+  required: ["title", "top", "bottom", "outer", "shoes", "accessory", "reason", "visual"],
+  properties: { title: str, top: str, bottom: str, outer: str, shoes: str, accessory: str, reason: str, visual: VISUAL_SCHEMA },
+};
+const VISUAL_RULE = `- 각 코디 세트의 visual은 플랫레이 일러스트를 그리는 데 씁니다. 아우터·상의·하의·신발마다 가장 가까운 종류(kind)와 실제 색에 가까운 hex(#RRGGBB)를 넣습니다. 아우터가 없으면 outer.kind는 "none".`;
+const REC_SCHEMA = {
+  type: "object", additionalProperties: false, required: ["briefing", "looks", "tip"],
+  properties: { briefing: str, looks: { type: "array", items: LOOK_SCHEMA }, tip: str },
+};
+const catSchema = { type: "object", additionalProperties: false, required: ["score", "comment"], properties: { score: { type: "integer" }, comment: str } };
+const SCHEMA = {
+  type: "object", additionalProperties: false,
+  required: ["detected", "score", "headline", "categories", "strengths", "improvements", "one_swap", "alternatives"],
+  properties: {
+    detected: {
+      type: "object", additionalProperties: false,
+      required: ["top", "bottom", "outer", "shoes", "accessories", "palette"],
+      properties: {
+        top: str, bottom: str, outer: str, shoes: str, accessories: str,
+        palette: { type: "array", items: { type: "object", additionalProperties: false, required: ["name", "hex"], properties: { name: str, hex: str } } },
+      },
+    },
+    score: { type: "integer" },
+    headline: str,
+    categories: {
+      type: "object", additionalProperties: false, required: CATS.map(c => c[0]),
+      properties: Object.fromEntries(CATS.map(c => [c[0], catSchema])),
+    },
+    strengths: { type: "array", items: str },
+    improvements: { type: "array", items: str },
+    one_swap: { type: "object", additionalProperties: false, required: ["from", "to", "reason"], properties: { from: str, to: str, reason: str } },
+    panel: {
+      type: "array",
+      items: {
+        type: "object", additionalProperties: false, required: ["speaker", "line"],
+        properties: { speaker: { type: "string", enum: ["designer", "youtuber", "tiktoker"] }, line: str },
+      },
+    },
+    alternatives: { type: "array", items: LOOK_SCHEMA },
+  },
+};
+SCHEMA.required.splice(3, 0, "panel");
+
+function getProfile() { return { ...DEFAULT_PROFILE, ...LS.get("df_profile", {}) }; }
+
+function profileBlock() {
+  const p = getProfile();
+  return `[고객 정보]
+- 나이: ${p.age}
+- 키/몸무게: ${p.height}cm / ${p.weight}kg
+- 체형: ${p.body}
+- 선호 스타일: ${p.style}
+- 주 착용 상황: ${p.work}
+- 피하고 싶은 것: ${p.avoid}`;
+}
+
+function buildSystem() {
+  return `이 평가는 세 사람의 패널 토크로 진행됩니다. 세 사람은 모두 가상의 인물이며 실존 인물의 이름을 쓰지 않습니다.
+- 디자이너: 현재 한국 최고의 남성복 패션 디자이너. 테일러링·소재·실루엣을 보는 눈이 정확하고, 패널을 이끌며 최종 점수와 결론을 내립니다. 절제되고 단호한 말투.
+- 유튜버: 구독자가 많은 남성 패션 유튜버. 실제로 살 수 있는 아이템, 가성비, 따라 하기 쉬운 코디 팁에 강합니다. 친근하게 설명하는 말투.
+- 틱톡커: 숏폼 패션 크리에이터. 지금의 트렌드와 '한 끗' 포인트, 사진에 어떻게 보이는지에 민감합니다. 경쾌한 말투. 단, 40대 고객에게 어려 보이는 트렌드는 디자이너가 걸러냅니다.
+
+세 사람은 아래 고객의 오늘 착장 사진을 함께 보고 의견을 나눈 뒤, 디자이너가 종합해 평가합니다. 고객은 "단정하면서 세련된" 어른의 옷차림을 원합니다.
+
+${profileBlock()}
+
+[평가 원칙]
+- 사진에서 상의·하의·아우터·신발·액세서리와 주요 색을 먼저 인식합니다. 사진에 보이지 않는 항목은 "보이지 않음"이라고 적고 추측하지 않습니다.
+- 점수는 냉정하게 매깁니다. 기준: 60점대=무난하지만 아쉬움, 70점대=좋음, 80점대=세련됨, 90점 이상=흠잡을 데 없음. 항목 점수(0~100)는 색 조합, 핏, 체형 보완, 나이대 어울림, 날씨 적합도 다섯 가지이며 총점은 이를 종합한 100점 만점입니다.
+- 체형 보완은 고객 체형(배가 나온 편, 넓은 어깨, 짧은 다리 등)을 기준으로 봅니다. 예: 상의 기장과 넣어 입기, 하이라이즈·테이퍼드 바지, 바지와 신발 색 연결, 어깨선이 맞는 아우터.
+- 날씨는 반드시 반영합니다. 일교차가 크면 레이어드, 비가 오면 신발 소재와 밝은 하의 주의, 바람이 강하면 방풍 아우터, 체감온도 기준 보온 등을 구체적으로 짚습니다.
+- 너무 어려 보이는 아이템(과한 오버핏, 스트릿 로고, 화려한 패턴)은 피하도록 조언합니다.
+- 조언은 막연한 표현 대신 색·소재·핏·기장이 들어간 구체적인 아이템으로 씁니다. 예: "차콜 울 테이퍼드 슬랙스", "네이비 코튼 오버셔츠".
+
+- 고객의 오늘 컨디션도 고려합니다(피곤한 날은 편안함과 단정함의 균형, 추위를 타면 보온).
+
+[출력]
+- panel: 세 사람이 실제로 대화하듯 주고받는 발언 5~7개. 서로의 의견에 반응하거나 반박하고, 각자 자기 관점(디자이너=실루엣·소재, 유튜버=현실적 아이템·팁, 틱톡커=트렌드·포인트)을 드러냅니다. 첫 발언과 마지막 발언은 디자이너이며, 마지막은 결론 정리입니다. 각 발언은 1~2문장.
+- 나머지 필드(점수, 항목 평가, 잘된 점, 개선점, 추천)는 패널 논의를 종합해 디자이너가 내린 최종 결론입니다.
+- headline: 오늘 착장을 한 문장으로 요약한 디자이너의 총평.
+- strengths 2~3개, improvements 2~3개. 각 1~2문장.
+- one_swap: 지금 착장에서 딱 하나만 바꾼다면 무엇을(from) 무엇으로(to) 바꾸고 왜(reason, 한 줄) 좋아지는지.
+- alternatives: 오늘 날씨와 상황에 맞는 대안 코디 정확히 3세트. title은 짧은 룩 이름, 각 항목은 구체적 아이템, 아우터가 필요 없으면 "생략(이유)". reason은 한 줄.
+- palette: 착장의 주요 색 2~5개, hex는 #RRGGBB.
+${VISUAL_RULE}
+- 모든 텍스트는 한국어 존댓말로 간결하게 씁니다.`;
+}
+
+function buildContextText() {
+  const w = state.weather[state.loc];
+  const lines = [
+    `오늘: ${dateKey(now)} (${DAYS[now.getDay()]}요일)`,
+    `상황: ${state.occasion}`,
+    `컨디션: ${state.condition}`,
+    `날씨 기준 지역 — ${weatherText(w)}`,
+  ];
+  if (!isWeekend && state.loc === "junggu" && state.weather.dongtan) lines.push(`출근 출발지 — ${weatherText(state.weather.dongtan)}`);
+  return lines.join("\n");
+}
+function buildUserText() {
+  return buildContextText() + `\n사진 구성: ${state.mode === "full" ? "전신 사진 1장" : "아이템별 개별 사진"}\n위 사진의 착장을 패널 토크로 평가하고, 오늘 날씨·상황·컨디션에 맞는 추천을 해 주세요.`;
+}
+
+/* 공통 Claude 호출: 구조화된 JSON 응답을 받아 파싱 */
+async function callClaude({ system, content, schema, effort }) {
+  const apiKey = LS.get("df_key", "");
+  const model = LS.get("df_model", "claude-opus-5-5");
+  const client = new Anthropic({ apiKey, dangerouslyAllowBrowser: true });
+  const params = {
+    model, max_tokens: 16000,
+    output_config: { effort, format: { type: "json_schema", schema } },
+    system, messages: [{ role: "user", content }],
+  };
+  // Opus/Sonnet 5.5: 안전 분류기가 거절하면 서버가 다른 모델로 자동 재시도 (fallbacks)
+  const msg = model === "claude-haiku-5-5"
+    ? await client.messages.create(params)
+    : await client.beta.messages.create({ ...params, betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" });
+  if (msg.stop_reason === "refusal") throw new Error("이 요청은 분석할 수 없어요. 다른 사진으로 시도해 주세요.");
+  if (msg.stop_reason === "max_tokens") throw new Error("응답이 너무 길어 잘렸어요. 다시 시도해 주세요.");
+  const text = msg.content.filter(b => b.type === "text").map(b => b.text).join("");
+  return { data: JSON.parse(text), model: msg.model };
+}
+
+function errMsg(err) {
+  if (err instanceof Anthropic.AuthenticationError) return "API 키가 올바르지 않아요. 설정을 확인해 주세요.";
+  if (err instanceof Anthropic.PermissionDeniedError) return "이 키로는 해당 모델을 쓸 수 없어요.";
+  if (err instanceof Anthropic.RateLimitError) return "요청이 많아요. 잠시 후 다시 시도해 주세요.";
+  if (err instanceof Anthropic.BadRequestError) return "요청 오류: " + (err.error?.error?.message || err.message);
+  if (err instanceof Anthropic.APIConnectionError) return "네트워크 연결을 확인해 주세요.";
+  if (err instanceof Anthropic.APIError) return `서버 오류 (${err.status}). 잠시 후 다시 시도해 주세요.`;
+  if (err instanceof SyntaxError) return "응답을 해석하지 못했어요. 다시 시도해 주세요.";
+  return err.message || "알 수 없는 오류";
+}
+
+const LOADING_LINES = ["디자이너가 실루엣을 읽는 중", "유튜버가 아이템을 확인하는 중", "틱톡커가 트렌드를 체크하는 중", "패널이 점수를 조율하는 중", "대안 룩을 고르는 중"];
+
+async function analyze() {
+  if (!LS.get("df_key", "")) { toast("먼저 설정에서 API 키를 입력해 주세요"); go("settings"); return; }
+  const slots = readySlots();
+  const content = [];
+  for (const [k, label] of slots) {
+    content.push({ type: "text", text: `[${label}]` });
+    content.push({ type: "image", source: { type: "base64", media_type: "image/jpeg", data: state.images[k].data } });
+  }
+  content.push({ type: "text", text: buildUserText() });
+
+  const ld = $("#loading"); ld.classList.add("on");
+  let li = 0; const lt = $("#loadingText"); lt.textContent = LOADING_LINES[0];
+  const timer = setInterval(() => { li = (li + 1) % LOADING_LINES.length; lt.style.opacity = 0; setTimeout(() => { lt.textContent = LOADING_LINES[li]; lt.style.opacity = 1; }, 350); }, 3200);
+
+  try {
+    const { data: result, model } = await callClaude({ system: buildSystem(), content, schema: SCHEMA, effort: "medium" });
+
+    const w = state.weather[state.loc];
+    const entry = {
+      id: Date.now().toString(36),
+      createdAt: new Date().toISOString(),
+      date: dateKey(new Date()),
+      day: new Date().getDay(),
+      occasion: state.occasion,
+      condition: state.condition,
+      location: LOCS[state.loc].name,
+      weather: w ? { now: w.now, min: w.min, max: w.max, pop: w.pop, windMax: w.windMax, feelsMin: w.feelsMin, feelsMax: w.feelsMax, sky: SKY(w.dayCode) } : null,
+      photos: slots.map(([k, label]) => ({ label, src: state.images[k].thumb })),
+      model,
+      result,
+    };
+    try { await idb.put(entry); } catch { toast("다이어리 저장에 실패했어요 (저장 공간 확인)"); }
+    $("#resultBody").innerHTML = renderResult(entry); hydratePhotos($("#resultBody"));
+    go("result");
+    animateResult($("#resultBody"), result.score);
+  } catch (err) {
+    toast(errMsg(err), 5000);
+    console.error(err);
+  } finally {
+    clearInterval(timer); ld.classList.remove("on");
+  }
+}
+$("#analyzeBtn").addEventListener("click", analyze);
+$("#againBtn").addEventListener("click", () => { state.images = {}; renderSlots(); go("today"); });
+
+/* ---------------- result rendering ---------------- */
+const grade = s => s >= 90 ? "EXCEPTIONAL" : s >= 80 ? "SHARP" : s >= 70 ? "WELL DONE" : s >= 60 ? "FAIR" : "RETHINK";
+const HEX = /^#[0-9a-fA-F]{6}$/;
+
+/* ---- flat-lay illustration (SVG, drawn from kind + color the model returns) ---- */
+function shade(hex, amt) {
+  const n = parseInt(hex.slice(1), 16);
+  const c = [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.max(0, Math.min(255, Math.round(v + amt))));
+  return "#" + c.map(v => v.toString(16).padStart(2, "0")).join("");
+}
+const okHex = h => HEX.test(h || "") ? h : "#777777";
+
+function topShape(kind, f) {
+  const d = shade(f, -45), l = shade(f, 30), S = `stroke="${d}" stroke-width="1.2" stroke-linejoin="round"`;
+  const longBody = `M30 8 L70 8 L88 18 L98 82 L86 84 L76 40 L76 96 L24 96 L24 40 L14 84 L2 82 L12 18 Z`;
+  const shortBody = `M30 8 L70 8 L95 26 L85 44 L75 37 L75 96 L25 96 L25 37 L15 44 L5 26 Z`;
+  const rib = y => [0, 1, 2, 3].map(i => `<line x1="25" x2="75" y1="${y + i * 2}" y2="${y + i * 2}" stroke="${d}" stroke-width=".5"/>`).join("");
+  switch (kind) {
+    case "tshirt": return `<path d="${shortBody}" fill="${f}" ${S}/><path d="M40 8 Q50 17 60 8" fill="none" stroke="${d}" stroke-width="1.4"/>`;
+    case "polo": return `<path d="${shortBody}" fill="${f}" ${S}/><path d="M38 8 L50 18 L44 22 Z M62 8 L50 18 L56 22 Z" fill="${l}" stroke="${d}" stroke-width=".8"/><line x1="50" y1="18" x2="50" y2="34" stroke="${d}"/><circle cx="50" cy="24" r="1" fill="${d}"/><circle cx="50" cy="30" r="1" fill="${d}"/>`;
+    case "shirt": return `<path d="${longBody}" fill="${f}" ${S}/><path d="M39 8 L50 20 L43 25 Z M61 8 L50 20 L57 25 Z" fill="${l}" stroke="${d}" stroke-width=".8"/><line x1="50" y1="20" x2="50" y2="96" stroke="${d}" stroke-width=".8"/>${[30, 44, 58, 72, 86].map(y => `<circle cx="52.5" cy="${y}" r="1" fill="${d}"/>`).join("")}`;
+    case "turtleneck": return `<path d="${longBody}" fill="${f}" ${S}/><rect x="38" y="0" width="24" height="11" rx="2" fill="${f}" stroke="${d}" stroke-width="1"/>${rib(88)}`;
+    case "sweatshirt": return `<path d="${longBody}" fill="${f}" ${S}/><path d="M40 8 Q50 16 60 8" fill="none" stroke="${d}" stroke-width="2"/>${rib(88)}`;
+    default: /* knit */ return `<path d="${longBody}" fill="${f}" ${S}/><path d="M38 8 Q50 20 62 8" fill="none" stroke="${d}" stroke-width="2.2"/>${rib(88)}${[0, 1, 2, 3, 4, 5].map(i => `<line x1="${30 + i * 8}" y1="45" x2="${30 + i * 8}" y2="84" stroke="${l}" stroke-width=".5" opacity=".6"/>`).join("")}`;
+  }
+}
+
+function outerShape(kind, f) {
+  const d = shade(f, -45), l = shade(f, 25), S = `stroke="${d}" stroke-width="1.2" stroke-linejoin="round"`;
+  const len = { coat: 122, trench: 122, padding: 92, cardigan: 94 }[kind] || 98;
+  const body = `M30 6 L70 6 L90 16 L99 ${len - 8} L87 ${len - 6} L79 40 L79 ${len} L21 ${len} L21 40 L13 ${len - 6} L1 ${len - 8} L10 16 Z`;
+  let det = `<line x1="50" y1="34" x2="50" y2="${len}" stroke="${d}" stroke-width=".9"/>`;
+  if (["coat", "trench", "blazer", "jacket"].includes(kind))
+    det += `<path d="M40 6 L50 36 L34 24 Z M60 6 L50 36 L66 24 Z" fill="${l}" stroke="${d}" stroke-width=".8"/>`;
+  if (kind === "trench") det += `<rect x="21" y="62" width="58" height="5" fill="${d}" opacity=".7"/>`;
+  if (kind === "padding") det += [24, 38, 52, 66, 80].map(y => `<line x1="21" x2="79" y1="${y}" y2="${y}" stroke="${d}" stroke-width=".8"/>`).join("") + `<rect x="36" y="0" width="28" height="10" rx="3" fill="${f}" stroke="${d}"/>`;
+  if (kind === "cardigan") det += `<path d="M38 6 L50 40 L62 6" fill="none" stroke="${d}" stroke-width="1"/>` + [48, 60, 72, 84].map(y => `<circle cx="53" cy="${y}" r="1.4" fill="${d}"/>`).join("");
+  if (["blazer", "jacket", "coat"].includes(kind)) det += `<line x1="27" y1="${len * .62}" x2="40" y2="${len * .62}" stroke="${d}"/><line x1="60" y1="${len * .62}" x2="73" y2="${len * .62}" stroke="${d}"/>`;
+  return `<path d="${body}" fill="${f}" ${S}/>${det}`;
+}
+
+function bottomShape(kind, f) {
+  const d = shade(f, -45), l = shade(f, 40);
+  const h = kind === "shorts" ? 56 : 130;
+  let s = `<path d="M6 0 L56 0 L60 ${h} L37 ${h} L31 ${kind === "shorts" ? 30 : 40} L25 ${h} L2 ${h} Z" fill="${f}" stroke="${d}" stroke-width="1.2" stroke-linejoin="round"/><rect x="6" y="0" width="50" height="6" fill="${shade(f, -20)}"/>`;
+  if (kind === "jeans") s += `<path d="M10 8 Q14 20 24 18 M52 8 Q48 20 38 18" fill="none" stroke="${l}" stroke-width=".8" stroke-dasharray="2 1.5"/><line x1="31" y1="6" x2="31" y2="36" stroke="${l}" stroke-width=".8" stroke-dasharray="2 1.5"/>`;
+  else s += `<line x1="15" y1="8" x2="13" y2="${h - 2}" stroke="${d}" stroke-width=".5" opacity=".7"/><line x1="47" y1="8" x2="49" y2="${h - 2}" stroke="${d}" stroke-width=".5" opacity=".7"/>`;
+  return s;
+}
+
+function shoeShape(kind, f) {
+  const d = shade(f, -45);
+  const one = kind === "boot"
+    ? `<path d="M4 0 L24 0 L26 16 L52 18 Q62 22 60 30 L2 30 Z" fill="${f}" stroke="${d}" stroke-width="1.1"/><rect x="2" y="30" width="58" height="4" fill="${shade(f, -60)}"/>`
+    : `<path d="M0 22 Q2 10 14 10 L28 12 Q38 4 46 12 L58 16 Q64 20 62 26 L0 26 Z" fill="${f}" stroke="${d}" stroke-width="1.1"/>`
+      + (kind === "sneaker" ? `<rect x="0" y="26" width="63" height="6" rx="2" fill="#F4F1EA" stroke="#BDB6AA" stroke-width=".6"/>` : `<rect x="0" y="26" width="63" height="3" fill="${shade(f, -60)}"/>`)
+      + (kind === "loafer" ? `<path d="M30 13 Q40 11 50 15" fill="none" stroke="${d}" stroke-width="1.2"/>` : "")
+      + (kind === "derby" ? `<path d="M28 12 L44 18" stroke="${d}" stroke-width=".8"/><path d="M31 11 L33 15 M35 10 L37 15 M39 11 L41 16" stroke="${shade(f, 50)}" stroke-width=".7"/>` : "");
+  return `<g>${one}</g><g transform="translate(10 18)">${one}</g>`;
+}
+
+function lookSVG(v) {
+  if (!v) return "";
+  const hasOuter = v.outer && v.outer.kind !== "none";
+  const top = topShape(v.top?.kind, okHex(v.top?.hex));
+  return `<svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="코디 일러스트">
+    <defs><filter id="ds" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="2" dy="4" stdDeviation="3.5" flood-color="#3A2E1E" flood-opacity=".28"/></filter></defs>
+    <g filter="url(#ds)">
+      ${hasOuter
+        ? `<g transform="translate(14 12) scale(.82)">${outerShape(v.outer.kind, okHex(v.outer.hex))}</g><g transform="translate(78 26) scale(.62)">${top}</g>`
+        : `<g transform="translate(30 14) scale(.86)">${top}</g>`}
+      <g transform="translate(${hasOuter ? 152 : 132} ${hasOuter ? 40 : 30}) scale(${hasOuter ? .95 : 1.05}) rotate(-5)">${bottomShape(v.bottom?.kind, okHex(v.bottom?.hex))}</g>
+      <g transform="translate(${hasOuter ? 18 : 34} 148) scale(.9)">${shoeShape(v.shoes?.kind, okHex(v.shoes?.hex))}</g>
+    </g>
+  </svg>`;
+}
+
+/* 아이템 이름을 누르면 실제 상품 사진 검색으로 연결 */
+function itemLink(text) {
+  const t = String(text ?? "");
+  if (!t || /^(생략|없음|보이지 않음)/.test(t)) return esc(t);
+  const q = encodeURIComponent(t.replace(/\(.*?\)/g, "").trim() + " 남성");
+  return `<a href="https://www.google.com/search?tbm=isch&q=${q}" target="_blank" rel="noopener">${esc(t)}</a>`;
+}
+
+function renderLooks(list, highlightFirst = false, keyPrefix = "") {
+  return `<div class="looks">${(list || []).map((a, i) => {
+    const pk = keyPrefix ? `${keyPrefix}|${i}` : "";
+    if (pk) LOOK_REG[pk] = a;
+    const visual = a.visual ? `<div class="board">${lookSVG(a.visual)}</div>` : "";
+    const media = pk ? `<div class="photo-slot" data-pkey="${esc(pk)}">${visual}<button class="gen-btn" data-gen="${esc(pk)}">✦ 사진으로 보기</button></div>` : visual;
+    return `
+    <div class="look ${highlightFirst && i === 0 ? "best" : ""}">
+      <div class="look-h"><em>${highlightFirst && i === 0 ? "Best Pick" : `Look ${pad(i+1)}`}</em><b>${esc(a.title)}</b></div>
+      ${media}
+      <dl><dt>아우터</dt><dd>${itemLink(a.outer)}</dd><dt>상의</dt><dd>${itemLink(a.top)}</dd><dt>하의</dt><dd>${itemLink(a.bottom)}</dd>
+      <dt>신발</dt><dd>${itemLink(a.shoes)}</dd><dt>소품</dt><dd>${itemLink(a.accessory)}</dd></dl>
+      <div class="why">${esc(a.reason)}</div>
+    </div>`; }).join("")}</div>`;
+}
+
+function renderPanel(panel) {
+  if (!panel?.length) return "";
+  return `<div class="sec">
+    <div class="eyebrow">Panel Talk</div><div class="h2">디자이너 · 유튜버 · 틱톡커의 대화</div>
+    ${panel.map((t, i) => { const s = SPEAKERS[t.speaker] || ["패널", "PANEL"]; return `
+      <div class="talk ${esc(t.speaker)}" style="animation-delay:${200 + i * 120}ms"><div class="who"><b>${s[0]}</b>${s[1]}</div><p>${esc(t.line)}</p></div>`; }).join("")}
+  </div>`;
+}
+
+function renderResult(e) {
+  const r = e.result, d = r.detected || {};
+  const dt = new Date(e.createdAt);
+  const wx = e.weather ? `${e.location} ${Math.round(e.weather.min)}°/${Math.round(e.weather.max)}° · ${e.weather.sky} · 강수 ${e.weather.pop}%` : e.location;
+  return `
+  <div class="cover">
+    ${e.photos[0] ? `<img class="cover-img" src="${e.photos[0].src}" alt="${esc(e.photos[0].label)}">` : ""}
+    <div class="cover-shade"></div>
+    <div class="cover-top">
+      <div class="cm"><em>The</em>DAILY FIT</div>
+      <div class="cd">${dt.getFullYear()}.${pad(dt.getMonth()+1)}.${pad(dt.getDate())} ${DAYS_EN[e.day]} · ${esc(e.occasion)}${e.condition ? ` · ${esc(e.condition)}` : ""}</div>
+    </div>
+    <div class="cover-bottom">
+      <div class="cover-score"><span data-count="${r.score}">0</span></div>
+      <div class="cover-side"><div class="cg">GRADE</div><div class="cgv">${grade(r.score)}</div><div class="c100">/ 100</div></div>
+    </div>
+  </div>
+  <p class="headline">${esc(r.headline)}</p>
+  ${e.photos.length > 1 ? `<div class="res-photos">${e.photos.slice(1).map(p => `<img src="${p.src}" alt="${esc(p.label)}">`).join("")}</div>` : ""}
+  <p class="hint">${esc(wx)}</p>
+
+  ${renderPanel(r.panel)}
+
+  <div class="sec">
+    <div class="eyebrow">Read</div><div class="h2">인식한 착장</div>
+    <dl class="detected">
+      <dt>상의</dt><dd>${esc(d.top)}</dd><dt>하의</dt><dd>${esc(d.bottom)}</dd>
+      <dt>아우터</dt><dd>${esc(d.outer)}</dd><dt>신발</dt><dd>${esc(d.shoes)}</dd>
+      <dt>소품</dt><dd>${esc(d.accessories)}</dd>
+    </dl>
+    <div class="palette">${(d.palette || []).map(c => `<span class="sw"><i style="background:${HEX.test(c.hex) ? c.hex : "#ccc"}"></i>${esc(c.name)}</span>`).join("")}</div>
+  </div>
+
+  <div class="sec">
+    <div class="eyebrow">Breakdown</div><div class="h2">항목별 평가</div>
+    <div class="cats">${CATS.map(([k, label]) => { const c = r.categories?.[k] || {}; return `
+      <div class="cat"><div class="cat-h"><b>${label}</b><span>${c.score ?? "-"}</span></div>
+      <div class="bar"><i data-w="${Math.max(0, Math.min(100, c.score || 0))}"></i></div><p>${esc(c.comment)}</p></div>`; }).join("")}
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="eyebrow">Good</div><div class="h2">잘된 점</div>
+    <ol class="list">${(r.strengths || []).map(s => `<li>${esc(s)}</li>`).join("")}</ol>
+  </div>
+  <div class="sec">
+    <div class="eyebrow">Better</div><div class="h2">개선할 점</div>
+    <ol class="list minus">${(r.improvements || []).map(s => `<li>${esc(s)}</li>`).join("")}</ol>
+  </div>
+
+  <div class="sec nocount">
+    <div class="swap">
+      <div class="eyebrow">One Swap</div>
+      <div class="h2" style="margin-bottom:0">딱 하나만 바꾼다면</div>
+      <div class="swap-row"><span class="from">${esc(r.one_swap?.from)}</span><span class="arrow">→</span><span>${esc(r.one_swap?.to)}</span></div>
+      <p>${esc(r.one_swap?.reason)}</p>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="eyebrow">Alternatives</div><div class="h2">오늘 날씨의 대안 코디</div>
+    ${renderLooks(r.alternatives, false, "res|" + e.id)}
+  </div>`;
+}
+
+function animateResult(root, score, instant = false) {
+  const el = root.querySelector("[data-count]");
+  const bars = root.querySelectorAll("[data-w]");
+  if (instant || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    el.textContent = score; bars.forEach(b => b.style.width = b.dataset.w + "%"); return;
+  }
+  const t0 = performance.now(), dur = 1200;
+  const step = t => { const p = Math.min(1, (t - t0) / dur); el.textContent = Math.round(score * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+  requestAnimationFrame(() => requestAnimationFrame(() => bars.forEach(b => b.style.width = b.dataset.w + "%")));
+}
+
+/* ---------------- diary ---------------- */
+async function renderDiary() {
+  let list = [];
+  try { list = await idb.all(); } catch { $("#diaryList").innerHTML = `<div class="empty">기록을 불러오지 못했어요</div>`; return; }
+  list.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  const scores = list.map(e => e.result.score);
+  $("#stats").innerHTML = `
+    <div><b>${list.length}</b><span>기록</span></div>
+    <div><b>${scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : "-"}</b><span>평균 점수</span></div>
+    <div><b>${scores.length ? Math.max(...scores) : "-"}</b><span>최고 점수</span></div>`;
+  renderTrends(list);
+  if (state.diaryFilter === "best") list = list.filter(e => e.result.score >= 80).sort((a, b) => b.result.score - a.result.score);
+  if (!list.length) {
+    $("#diaryList").innerHTML = state.diaryFilter === "best"
+      ? `<div class="empty"><b>아직 80점 이상 코디가 없어요</b>오늘의 한 끗을 더해 보세요</div>`
+      : `<div class="empty"><b>첫 기록을 남겨 보세요</b>평가를 받으면 이곳에 자동으로 저장됩니다</div>`;
+    return;
+  }
+  $("#diaryList").innerHTML = `<div class="grid">${list.map((e, i) => {
+    const d = new Date(e.createdAt);
+    return `<button class="entry" data-id="${e.id}" style="animation-delay:${Math.min(i, 8) * 50}ms">
+      <div class="ph"><img src="${e.photos[0]?.src || ""}" alt="" loading="lazy"><span class="sc ${e.result.score >= 80 ? "best" : ""}">${e.result.score}</span></div>
+      <div class="meta"><b>${pad(d.getMonth()+1)}.${pad(d.getDate())} ${DAYS_EN[e.day]}</b>
+      <span>${esc(e.occasion)}${e.weather ? ` · ${Math.round(e.weather.min)}°/${Math.round(e.weather.max)}°` : ""}</span></div>
+    </button>`; }).join("")}</div>`;
+}
+$("#diaryFilter").addEventListener("click", e => {
+  const b = e.target.closest("[data-f]"); if (!b) return;
+  state.diaryFilter = b.dataset.f;
+  document.querySelectorAll("#diaryFilter button").forEach(x => x.classList.toggle("on", x === b));
+  renderDiary();
+});
+$("#diaryList").addEventListener("click", async e => {
+  const b = e.target.closest("[data-id]"); if (!b) return;
+  const entry = (await idb.all()).find(x => x.id === b.dataset.id); if (!entry) return;
+  state.sheetId = entry.id; $("#sheetDelete").hidden = false;
+  const body = $("#sheetBody"); body.innerHTML = renderResult(entry); hydratePhotos(body);
+  $("#sheet").scrollTop = 0; $("#sheet").classList.add("open");
+  document.body.style.overflow = "hidden";
+  animateResult(body, entry.result.score);
+});
+function closeSheet() { $("#sheet").classList.remove("open"); document.body.style.overflow = ""; }
+$("#sheetClose").addEventListener("click", closeSheet);
+$("#sheetDelete").addEventListener("click", async () => {
+  if (!state.sheetId || !confirm("이 기록을 삭제할까요? 되돌릴 수 없습니다.")) return;
+  await idb.del(state.sheetId); closeSheet(); renderDiary(); toast("삭제했습니다");
+});
+
+
+/* ---------------- 항목별 추이 (small multiples, 단일 계열 라인) ---------------- */
+const TREND_KEYS = [["total", "총점"], ...CATS];
+const valOf = (e, k) => k === "total" ? e.result?.score : e.result?.categories?.[k]?.score;
+
+function renderTrends(all) {
+  const box = $("#trends");
+  const data = [...all].sort((a, b) => a.createdAt.localeCompare(b.createdAt)).slice(-14);
+  if (!data.length) { box.innerHTML = ""; return; }
+  box.innerHTML = `<div class="sub-label" style="margin-top:0">항목별 추이 · 최근 ${data.length}회</div>
+    <div class="trends">${TREND_KEYS.map(([k, label]) => trendCard(k, label, data)).join("")}</div>`;
+}
+
+function trendCard(k, label, data) {
+  const pts = data.map(e => ({ v: valOf(e, k), d: new Date(e.createdAt) })).filter(p => typeof p.v === "number");
+  if (!pts.length) return "";
+  const wide = k === "total";
+  const last = pts.at(-1), prev = pts.at(-2);
+  const avg = Math.round(pts.reduce((s, p) => s + p.v, 0) / pts.length);
+  const delta = prev ? last.v - prev.v : null;
+  const dTxt = delta == null ? "첫 기록" : delta > 0 ? `▲ ${delta} 지난번보다` : delta < 0 ? `▼ ${-delta} 지난번보다` : "지난번과 같음";
+  const W = wide ? 560 : 280, H = wide ? 120 : 96, P = { l: 6, r: 12, t: 12, b: 20 };
+  const lo = Math.max(0, Math.floor((Math.min(...pts.map(p => p.v)) - 10) / 10) * 10), hi = 100;
+  const x = i => pts.length === 1 ? W / 2 : P.l + i * (W - P.l - P.r) / (pts.length - 1);
+  const y = v => P.t + (hi - v) * (H - P.t - P.b) / (hi - lo);
+  const md = d => `${pad(d.getMonth() + 1)}.${pad(d.getDate())}`;
+  const line = pts.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(p.v).toFixed(1)}`).join(" ");
+  const area = pts.length > 1 ? `${line} L${x(pts.length - 1).toFixed(1)} ${H - P.b} L${x(0).toFixed(1)} ${H - P.b} Z` : "";
+  const step = pts.length > 1 ? (W - P.l - P.r) / (pts.length - 1) : W;
+  const hits = pts.map((p, i) => `<rect x="${(x(i) - step / 2).toFixed(1)}" y="0" width="${step.toFixed(1)}" height="${H}" fill="transparent" data-i="${i}" data-x="${x(i).toFixed(1)}" data-y="${y(p.v).toFixed(1)}" data-t="${md(p.d)} · ${p.v}점"/>`).join("");
+  const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label} 추이: 최근 ${pts.length}회, 최근 ${last.v}점, 평균 ${avg}점">
+    <defs><linearGradient id="tg-${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D1AE70" stop-opacity=".28"/><stop offset="1" stop-color="#D1AE70" stop-opacity="0"/></linearGradient></defs>
+    <line x1="${P.l}" x2="${W - P.r}" y1="${H - P.b}" y2="${H - P.b}" class="t-base"/>
+    <line x1="${P.l}" x2="${W - P.r}" y1="${y(avg).toFixed(1)}" y2="${y(avg).toFixed(1)}" class="t-avg"/>
+    ${area ? `<path d="${area}" fill="url(#tg-${k})"/>` : ""}
+    ${pts.length > 1 ? `<path d="${line}" class="t-line"/>` : ""}
+    <line class="t-xh" visibility="hidden" y1="${P.t - 4}" y2="${H - P.b}" x1="-10" x2="-10"/>
+    <circle class="t-dot" r="4" cx="${x(pts.length - 1).toFixed(1)}" cy="${y(last.v).toFixed(1)}"/>
+    <circle class="t-hover" visibility="hidden" r="4" cx="-10" cy="-10"/>
+    <text x="${P.l}" y="${H - 5}" class="t-lbl">${md(pts[0].d)}</text>
+    ${pts.length > 1 ? `<text x="${W - P.r}" y="${H - 5}" class="t-lbl" text-anchor="end">${md(last.d)}</text>` : ""}
+    ${hits}
+  </svg>`;
+  return `<div class="tcard ${wide ? "wide" : ""}">
+    <div class="tc-top"><span class="tc-label">${label}</span><span class="tc-delta">${dTxt}</span></div>
+    <div class="tc-val">${last.v}<small>평균 ${avg}</small></div>
+    <div class="tc-chart">${svg}<div class="tc-tip" hidden></div></div>
+    ${pts.length < 2 ? `<div class="tc-note">기록이 쌓이면 추이가 그려져요</div>` : ""}
+  </div>`;
+}
+
+function trendHover(e) {
+  const r = e.target.closest?.(".tc-chart rect[data-i]");
+  const chart = e.target.closest?.(".tc-chart"); if (!chart) return;
+  const svg = chart.querySelector("svg"), tip = chart.querySelector(".tc-tip");
+  const xh = svg.querySelector(".t-xh"), hv = svg.querySelector(".t-hover");
+  if (!r) return;
+  const vbW = svg.viewBox.baseVal.width, vbH = svg.viewBox.baseVal.height;
+  xh.setAttribute("x1", r.dataset.x); xh.setAttribute("x2", r.dataset.x);
+  hv.setAttribute("cx", r.dataset.x); hv.setAttribute("cy", r.dataset.y);
+  xh.setAttribute("visibility", "visible"); hv.setAttribute("visibility", "visible");
+  tip.textContent = r.dataset.t; tip.hidden = false;
+  tip.style.left = Math.min(88, Math.max(12, (r.dataset.x / vbW) * 100)) + "%";
+  tip.style.top = (r.dataset.y / vbH) * 100 + "%";
+}
+function trendLeave(e) {
+  const chart = e.target.closest?.(".tc-chart"); if (!chart) return;
+  chart.querySelector(".tc-tip").hidden = true;
+  const svg = chart.querySelector("svg");
+  svg.querySelector(".t-xh").setAttribute("visibility", "hidden");
+  svg.querySelector(".t-hover").setAttribute("visibility", "hidden");
+}
+$("#trends").addEventListener("pointermove", trendHover);
+$("#trends").addEventListener("pointerdown", trendHover);
+$("#trends").addEventListener("pointerout", e => { if (!e.relatedTarget || !e.target.closest(".tc-chart")?.contains(e.relatedTarget)) trendLeave(e); });
+
+/* ---------------- settings ---------------- */
+const PF = { pAge: "age", pHeight: "height", pWeight: "weight", pBody: "body", pStyle: "style", pWork: "work", pAvoid: "avoid" };
+function loadSettings() {
+  $("#apiKey").value = LS.get("df_key", "");
+  $("#model").value = LS.get("df_model", "claude-opus-5-5");
+  $("#gKey").value = LS.get("df_gkey", "");
+  $("#gModel").value = LS.get("df_gmodel", "gemini-nano-banana-2.1");
+  const p = getProfile();
+  for (const [id, k] of Object.entries(PF)) $("#" + id).value = p[k];
+}
+$("#saveSettings").addEventListener("click", () => {
+  LS.set("df_key", $("#apiKey").value.trim());
+  LS.set("df_model", $("#model").value);
+  LS.set("df_gkey", $("#gKey").value.trim());
+  LS.set("df_gmodel", $("#gModel").value);
+  LS.set("df_profile", Object.fromEntries(Object.entries(PF).map(([id, k]) => [k, $("#" + id).value.trim() || DEFAULT_PROFILE[k]])));
+  toast("저장했습니다");
+});
+/* 키 검증: 모델 정보 조회(토큰 비용 없음)로 키 유효성과 모델 접근 권한을 확인 */
+$("#verifyKey").addEventListener("click", async () => {
+  const apiKey = $("#apiKey").value.trim();
+  const model = $("#model").value;
+  const out = $("#verifyResult");
+  if (!apiKey) { out.innerHTML = `<span class="danger">키를 먼저 입력해 주세요.</span>`; return; }
+  if (!apiKey.startsWith("sk-ant-")) { out.innerHTML = `<span class="danger">키 형식이 달라요. sk-ant- 로 시작해야 합니다.</span>`; return; }
+  out.textContent = "확인 중…";
+  try {
+    const client = new Anthropic({ apiKey, dangerouslyAllowBrowser: true });
+    const info = await client.models.retrieve(model);
+    LS.set("df_key", apiKey); LS.set("df_model", model);
+    out.innerHTML = `<span style="color:var(--ok)">✓ 정상입니다 — ${esc(info.display_name || info.id)} 사용 가능. 키를 저장했습니다.</span>`;
+  } catch (err) {
+    out.innerHTML = `<span class="danger">✕ ${esc(err instanceof Anthropic.NotFoundError ? "키는 유효하지만 이 모델에 접근할 수 없어요. 다른 모델을 선택해 보세요." : errMsg(err))}</span>`;
+    console.error(err);
+  }
+});
+
+
+/* Gemini 키 검증: 모델 목록 조회(비용 없음)로 키 유효성과 선택한 모델 제공 여부 확인 */
+$("#verifyGKey").addEventListener("click", async () => {
+  const key = $("#gKey").value.trim(), model = $("#gModel").value, out = $("#verifyGResult");
+  if (!key) { out.innerHTML = `<span class="danger">Gemini 키를 먼저 입력해 주세요.</span>`; return; }
+  out.textContent = "확인 중…";
+  try {
+    const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000", { headers: { "x-goog-api-key": key } });
+    const j = await r.json().catch(() => ({}));
+    if ([400, 401, 403].includes(r.status)) throw new Error("키가 올바르지 않거나 Gemini API가 허용되지 않은 키예요." + (j.error?.message ? ` (${j.error.message})` : ""));
+    if (r.status === 429) throw new Error("요청 한도를 넘었어요. 잠시 후 다시 시도해 주세요.");
+    if (!r.ok) throw new Error(`서버 오류 (${r.status}). 잠시 후 다시 시도해 주세요.`);
+    LS.set("df_gkey", key); LS.set("df_gmodel", model);
+    const names = (j.models || []).map(m => String(m.name || "").replace(/^models\//, ""));
+    const imgModels = names.filter(n => /image|banana/i.test(n));
+    out.innerHTML = names.includes(model)
+      ? `<span style="color:var(--ok)">✓ 정상입니다 — ${esc(model)} 사용 가능. 키를 저장했습니다.</span>`
+      : `<span style="color:var(--accent)">✓ 키는 정상이라 저장했어요. 다만 목록에서 ${esc(model)}을(를) 찾지 못했어요.${imgModels.length ? ` 이 키로 보이는 이미지 모델: ${esc(imgModels.join(", "))}` : ""}</span>`;
+  } catch (err) {
+    out.innerHTML = `<span class="danger">✕ ${esc(err instanceof TypeError ? "네트워크 연결을 확인해 주세요." : err.message)}</span>`;
+    console.error(err);
+  }
+});
+
+$("#exportBtn").addEventListener("click", async () => {
+  const data = await idb.all();
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: "application/json" }));
+  a.download = `daily-fit-backup-${dateKey(new Date())}.json`;
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+});
+$("#importInput").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const data = JSON.parse(await f.text());
+    if (!Array.isArray(data)) throw 0;
+    let n = 0;
+    for (const x of data) if (x?.id && x?.result) { await idb.put(x); n++; }
+    toast(`${n}개 기록을 가져왔습니다`);
+  } catch { toast("백업 파일 형식이 올바르지 않아요"); }
+  e.target.value = "";
+});
+
+/* ---------------- look photos (Gemini image generation, 버튼을 눌렀을 때만) ---------------- */
+const LOOK_REG = {};   // photo key -> look
+async function generateLookPhoto(look) {
+  const key = LS.get("df_gkey", "");
+  if (!key) throw new Error("설정에서 Gemini API 키를 먼저 입력해 주세요.");
+  const p = getProfile();
+  const prompt = `Editorial menswear lookbook photograph for a Korean fashion magazine. A refined Korean man in his mid-40s (about ${p.height} cm, ${p.weight} kg, natural average build), full body, standing naturally in a three-quarter view on a quiet Seoul street, soft natural daylight. He wears — outerwear: ${look.outer}; top: ${look.top}; trousers: ${look.bottom}; shoes: ${look.shoes}; accessory: ${look.accessory}. Clean, minimal, well-fitted clothes with realistic fabric texture and accurate colors. Photorealistic, 50mm lens, shallow depth of field. No text, no logos, no watermark.`;
+  const body = JSON.stringify({
+    model: LS.get("df_gmodel", "gemini-nano-banana-2.1"),
+    input: prompt,
+    response_format: { type: "image", mime_type: "image/jpeg", aspect_ratio: "3:4", image_size: "1K" },
+  });
+  const url = "https://generativelanguage.googleapis.com/v1beta/interactions";
+  const headers = { "Content-Type": "application/json", "x-goog-api-key": key, "Api-Revision": "2026-05-20" };
+  let r;
+  try { r = await fetch(url, { method: "POST", headers, body }); }
+  catch { delete headers["Api-Revision"]; r = await fetch(url, { method: "POST", headers, body }); }  // 브라우저가 헤더를 막으면 한 번 재시도
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 400 || r.status === 401 || r.status === 403) throw new Error(`Gemini 키 또는 요청 오류 (${r.status}) ${j.error?.message || ""}`);
+  if (r.status === 429) {
+    console.error("Gemini 429", j);
+    const msg = j.error?.message || "";
+    const retry = (j.error?.details || []).find(d => d.retryDelay)?.retryDelay;
+    if (/limit:\s*0\b|free[_ ]?tier/i.test(msg))
+      throw new Error("이 Gemini 키는 무료 등급이라 이미지 생성 한도가 0이에요. AI Studio에서 결제(Billing)를 연결하면 사진을 만들 수 있어요.");
+    throw new Error(`Gemini 사용 한도 초과 (429)${retry ? ` · ${retry} 후 다시 시도` : ""} — ${msg.slice(0, 160) || "잠시 후 다시 시도해 주세요."}`);
+  }
+  if (!r.ok) { console.error("Gemini error", r.status, j); throw new Error(`이미지 생성 실패 (${r.status}) ${j.error?.message?.slice(0, 160) || "잠시 후 다시 시도해 주세요."}`); }
+  const img = findImage(j);
+  if (!img) throw new Error("이미지를 받지 못했어요. 안전 정책으로 거절되었을 수 있어요.");
+  return `data:${img.mime || "image/jpeg"};base64,${img.data}`;
+}
+function findImage(o) {   // steps[].content[] {type:"image", data} · output_image · inlineData 모두 대응
+  if (!o || typeof o !== "object") return null;
+  if (o.type === "image" && typeof o.data === "string" && o.data.length > 100) return { data: o.data, mime: o.mime_type };
+  if (o.inlineData?.data) return { data: o.inlineData.data, mime: o.inlineData.mimeType };
+  if (o.output_image?.data) return { data: o.output_image.data, mime: o.output_image.mime_type };
+  for (const v of Object.values(o)) { const f = findImage(v); if (f) return f; }
+  return null;
+}
+async function hydratePhotos(root) {
+  for (const el of root.querySelectorAll("[data-pkey]")) {
+    try { const src = await idb.getPhoto(el.dataset.pkey); if (src) showPhoto(el, src); } catch {}
+  }
+}
+function showPhoto(el, src) {
+  el.innerHTML = `<img class="gen-photo" src="${src}" alt="AI 생성 코디 사진"><span class="gen-badge">AI GENERATED</span>`;
+}
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-gen]"); if (!b || b.disabled) return;
+  const k = b.dataset.gen, look = LOOK_REG[k]; if (!look) return;
+  b.disabled = true; b.innerHTML = `<span class="ring-xs"></span>사진 만드는 중…`;
+  try {
+    const src = await generateLookPhoto(look);
+    try { await idb.putPhoto(k, src); } catch {}
+    const slot = b.closest("[data-pkey]"); if (slot) showPhoto(slot, src);
+  } catch (err) {
+    toast(err.message, 5000); console.error(err);
+    b.disabled = false; b.textContent = "✦ 사진으로 보기";
+    if (/Gemini API 키/.test(err.message)) go("settings");
+  }
+});
+
+/* ---------------- style guide (코디 정보) ---------------- */
+const L = (title, outer, top, bottom, shoes, accessory, reason, v) => ({ title, outer, top, bottom, shoes, accessory, reason,
+  visual: { outer: { kind: v[0], hex: v[1] }, top: { kind: v[2], hex: v[3] }, bottom: { kind: v[4], hex: v[5] }, shoes: { kind: v[6], hex: v[7] } } });
+
+const GUIDES = [
+  {
+    id: "women", en: "What Women Notice", title: "여자들이 좋아하는 남자 코디", sub: "40대가 ‘관리하는 남자’로 보이는 6가지",
+    intro: "여성들이 남자 옷차림에서 가장 먼저 보는 건 브랜드나 가격이 아니라 ‘깔끔함’과 ‘잘 맞는 핏’입니다. 비싼 옷 한 벌보다 잘 맞는 기본템과 관리 상태가 훨씬 큰 차이를 만듭니다. 특히 40대는 트렌드를 좇기보다 단정함 위에 작은 센스 하나를 더하는 쪽이 가장 호감을 줍니다.",
+    points: [
+      ["핏이 전부다", "어깨선이 정확히 맞는 자켓, 복숭아뼈에 살짝 닿는 바지 기장. 너무 붙지도, 너무 크지도 않은 ‘내 몸에 맞는’ 사이즈 하나가 인상을 바꿉니다. 수선비는 가장 가성비 좋은 투자입니다."],
+      ["밝은 상의의 청결감", "화이트·아이보리 셔츠나 니트는 얼굴을 밝혀 주고 깨끗한 인상을 줍니다. 목이 늘어나거나 보풀이 핀 옷은 아무리 비싸도 감점입니다."],
+      ["뉴트럴 3색 이내", "네이비·그레이·베이지·화이트를 중심으로 전신 3색을 넘기지 않으면 실패가 없습니다. 포인트는 머플러나 양말처럼 작은 면적에 한 가지만."],
+      ["신발과 벨트는 같은 색", "여성들은 의외로 신발을 꼼꼼히 봅니다. 깨끗하게 관리된 로퍼나 더비, 그리고 신발과 같은 색 벨트만으로 ‘신경 쓴 남자’가 됩니다."],
+      ["디테일은 하나만", "시계 하나, 은은한 향, 정돈된 헤어와 손톱. 과한 액세서리보다 정돈된 디테일 하나가 성숙한 매력을 줍니다."],
+      ["이것만은 피하세요", "큰 로고 티셔츠, 일상복으로 입은 등산복, 정장 바지에 기능성 바람막이, 구두에 흰 양말, 늘어난 티셔츠, 나이에 맞지 않는 짧은 바지와 과한 오버핏."],
+    ],
+    looks: [
+      L("주말 브런치", "생략(실내 위주)", "네이비 크루넥 니트", "베이지 코튼 치노", "브라운 스웨이드 로퍼", "가죽 스트랩 시계", "네이비와 베이지의 대비가 부드럽고 깔끔해 가장 호감도 높은 조합입니다.",
+        ["none", "#000000", "knit", "#1F2A44", "chino", "#CDBB9A", "loafer", "#6B4A2E"]),
+      L("저녁 데이트", "차콜 울 블레이저", "화이트 옥스퍼드 셔츠", "미디엄 그레이 울 슬랙스", "블랙 더비 슈즈", "블랙 가죽 벨트", "화이트 셔츠와 차콜 자켓은 단정함과 성숙미를 동시에 보여줍니다.",
+        ["blazer", "#3A3A3C", "shirt", "#F4F4F0", "slacks", "#8A8D91", "derby", "#1A1A1A"]),
+      L("가족 나들이", "베이지 트렌치코트", "화이트 크루넥 티셔츠", "인디고 스트레이트 데님", "화이트 레더 스니커즈", "선글라스", "편안하지만 트렌치 하나로 정돈된 인상을 주는 아빠 룩입니다.",
+        ["trench", "#C8B48E", "tshirt", "#F2F2F0", "jeans", "#2B3A55", "sneaker", "#F2F2F2"]),
+    ],
+  },
+  {
+    id: "winter", en: "Winter for Grown Men", title: "중년 남성 겨울 코디", sub: "따뜻하면서 둔해 보이지 않는 법",
+    intro: "겨울은 옷이 두꺼워져 체형이 가장 드러나기 쉬운 계절입니다. 배가 조금 나오고 다리가 짧은 편이라면 ‘부피는 줄이고 세로선은 살리는’ 것이 핵심입니다. 좋은 코트 하나와 얇고 따뜻한 레이어드가 두꺼운 패딩 하나보다 훨씬 세련돼 보입니다.",
+    points: [
+      ["코트 기장은 무릎 위", "키 175cm 안팎이라면 엉덩이를 덮고 무릎 위에서 끝나는 기장이 다리를 가장 길어 보이게 합니다. 싱글 브레스트가 배를 덮어 주고 세로 라인을 만듭니다."],
+      ["얇게 3단 레이어드", "이너(셔츠·터틀넥) + 미들(니트·카디건) + 아우터. 실내 난방이 강한 출근길에는 벗고 입기 쉬운 구성이 실용적이고 스타일도 살아납니다."],
+      ["소재가 고급스러움을 만든다", "울·캐시미어·플란넬처럼 매트한 소재를 고르세요. 번쩍이는 패딩 원단보다 차분한 울 코트가 훨씬 어른스럽습니다. 바지는 기모 슬랙스로 보온을 챙기세요."],
+      ["겨울 컬러는 카멜·차콜·네이비", "어두운 아우터에는 크림·아이보리 이너로 얼굴 주변을 밝히세요. 머플러는 전체 룩에서 유일한 포인트 색으로 쓰기 좋습니다."],
+      ["패딩 고르는 법", "숏 패딩은 엉덩이를 덮는 기장, 볼륨이 과하지 않은 매트한 원단이 정답입니다. 출근룩에는 롱패딩보다 울 코트 + 경량 패딩 조끼 조합을 추천합니다."],
+      ["겨울 신발", "첼시 부츠, 방수 처리된 레더 스니커즈, 러버 솔 더비. 눈·비 오는 날 스웨이드는 피하고, 바지와 신발 색을 이어 다리 라인을 길게 보이게 하세요."],
+    ],
+    looks: [
+      L("출근 정석", "카멜 울 싱글 코트", "네이비 메리노 터틀넥", "차콜 기모 울 슬랙스", "다크브라운 첼시 부츠", "그레이 캐시미어 머플러", "카멜 코트에 짙은 이너와 하의를 맞춰 세로 라인이 길어 보입니다.",
+        ["coat", "#B08A5E", "turtleneck", "#23283A", "slacks", "#3A3A3C", "boot", "#4A3020"]),
+      L("주말 따뜻하게", "차콜 매트 숏 패딩", "아이보리 케이블 니트", "인디고 데님", "화이트 레더 스니커즈", "네이비 비니", "볼륨을 줄인 숏 패딩에 밝은 니트로 얼굴 주변을 환하게 했습니다.",
+        ["padding", "#2E2F33", "knit", "#EDE6D6", "jeans", "#2B3A55", "sneaker", "#F2F2F2"]),
+      L("연말 모임", "차콜 울 오버코트", "라이트블루 옥스퍼드 셔츠", "미디엄 그레이 플란넬 슬랙스", "블랙 더비 슈즈", "버건디 머플러", "그레이 톤온톤에 버건디 머플러 하나로 연말 분위기를 냅니다.",
+        ["coat", "#3A3A3C", "shirt", "#C9D6E8", "slacks", "#8A8D91", "derby", "#1A1A1A"]),
+    ],
+  },
+  { id: "color", en: "Colour Matching", title: "상하의 색상 매치", sub: "상의 색을 고르면 어울리는 하의가 보입니다", custom: true },
+];
+
+const CL = {
+  white: ["화이트", "#F4F4F0"], ivory: ["아이보리", "#EDE6D6"], sky: ["라이트블루", "#C9D6E8"], navy: ["네이비", "#1F2A44"],
+  grey: ["그레이", "#8A8D91"], charcoal: ["차콜", "#3A3A3C"], black: ["블랙", "#1A1A1A"], beige: ["베이지·카멜", "#C2A37A"],
+  olive: ["올리브", "#5B5E3E"], burgundy: ["버건디", "#5E1F2A"], brown: ["브라운", "#5A3B25"],
+  denim: ["인디고 데님", "#2B3A55"], lightdenim: ["연청 데님", "#7F96B2"],
+};
+const MATCH = {
+  white:    { best: ["navy", "charcoal", "beige", "denim"], good: ["black", "grey", "olive", "brown"], avoid: [["white", "상하 화이트는 배가 강조되고 관리가 어렵습니다"]], tip: "어떤 하의와도 맞는 만능 상의. 배가 신경 쓰이면 열린 아우터로 세로선을 만드세요." },
+  ivory:    { best: ["brown", "navy", "denim"], good: ["charcoal", "olive", "beige"], avoid: [["white", "흰색과 미묘하게 어긋나 칙칙해 보입니다"]], tip: "순백보다 부드러워 40대 피부톤에 잘 맞습니다. 브라운 하의와 톤온톤이 특히 고급스럽습니다." },
+  sky:      { best: ["navy", "beige", "grey"], good: ["charcoal", "denim", "white"], avoid: [["lightdenim", "같은 블루가 겹쳐 흐릿해 보입니다"], ["burgundy", "차가운 색과 붉은 색이 부딪힙니다"]], tip: "출근룩의 정답 셔츠 색. 네이비 슬랙스면 신뢰감, 베이지 치노면 부드러운 인상." },
+  navy:     { best: ["grey", "beige", "white"], good: ["charcoal", "lightdenim", "olive"], avoid: [["black", "어두운 색끼리 구분이 안 돼 칙칙합니다"], ["denim", "인디고와 네이비가 비슷해 애매해 보입니다"]], tip: "네이비 상의에는 밝은 하의로 대비를 주면 생기 있어 보입니다." },
+  grey:     { best: ["navy", "black", "denim"], good: ["charcoal", "beige", "white"], avoid: [["grey", "같은 그레이 상하는 운동복처럼 보입니다"], ["brown", "탁한 색끼리 만나 흐려 보입니다"]], tip: "그레이는 어떤 색이든 받쳐 주는 조연. 하의에서 색의 무게를 잡아 주세요." },
+  charcoal: { best: ["grey", "beige", "lightdenim"], good: ["denim", "black", "olive"], avoid: [["charcoal", "수트가 아니라면 단조롭고 무겁습니다"], ["navy", "어두운 두 색이 경계 없이 뭉칩니다"]], tip: "차콜 상의는 하의를 한 톤 밝게 하면 무게감이 정리됩니다." },
+  black:    { best: ["grey", "beige", "denim"], good: ["olive", "white", "charcoal"], avoid: [["navy", "어두운 색끼리 구분이 안 됩니다"], ["brown", "자칫 촌스러워 보일 수 있습니다"]], tip: "블랙 상의는 얼굴을 어둡게 할 수 있어요. 안에 흰 티를 살짝 보이게 하면 좋습니다." },
+  beige:    { best: ["navy", "denim", "white"], good: ["brown", "charcoal", "olive"], avoid: [["beige", "같은 톤 상하는 밋밋하고 배가 강조됩니다"]], tip: "베이지·카멜 상의엔 짙은 하의로 무게중심을 잡으면 키가 커 보입니다." },
+  olive:    { best: ["beige", "denim", "white"], good: ["charcoal", "black", "grey"], avoid: [["olive", "상하 올리브는 군복처럼 보입니다"], ["navy", "두 색 모두 탁해져 칙칙합니다"]], tip: "올리브는 베이지·데님과 만나면 가장 자연스러운 주말룩이 됩니다." },
+  burgundy: { best: ["grey", "charcoal", "denim"], good: ["beige", "black", "navy"], avoid: [["brown", "붉은 기 두 색이 탁하게 섞입니다"], ["olive", "보색에 가까워 과해 보입니다"]], tip: "버건디는 차분한 그레이·차콜 하의와 함께 포인트로 쓰세요." },
+  brown:    { best: ["beige", "white", "denim"], good: ["charcoal", "olive", "grey"], avoid: [["black", "갈색과 검정이 부딪혀 무거워 보입니다"], ["burgundy", "붉은 기가 겹쳐 답답해 보입니다"]], tip: "브라운 상의는 밝은 하의와 함께 따뜻하고 여유 있는 인상을 줍니다." },
+};
+const COLOR_RULES = [
+  ["전신 3색 원칙", "신발과 소품까지 포함해 3가지 색 안에서 고르면 실패가 거의 없습니다."],
+  ["상의는 밝게, 하의는 어둡게", "기본 공식입니다. 무게중심이 아래로 가서 안정감 있고, 키가 커 보입니다."],
+  ["바지와 신발 색을 잇기", "다리가 짧은 편이라면 바지와 신발을 같은 계열로 이어 다리 라인을 길게 보이게 하세요."],
+  ["배가 신경 쓰인다면", "상의와 하의의 명도 차이를 줄이거나, 열린 아우터로 세로선을 만들어 허리선이 강조되지 않게 하세요."],
+  ["벨트 = 신발", "벨트와 신발의 가죽 색만 맞춰도 전체가 정돈되어 보입니다."],
+  ["패턴은 하나만", "체크·스트라이프는 한 아이템에만. 나머지는 무지로 받쳐 주세요."],
+];
+
+function miniLook(topHex, bKey) {
+  const darkB = ["black", "charcoal", "grey", "navy"].includes(bKey);
+  return lookSVG({ outer: { kind: "none" }, top: { kind: "knit", hex: topHex },
+    bottom: { kind: bKey.includes("denim") ? "jeans" : "slacks", hex: CL[bKey][1] }, shoes: { kind: "loafer", hex: darkB ? "#1E1A17" : "#5A3B25" } });
+}
+function renderColorTool(sel) {
+  const m = MATCH[sel], top = CL[sel];
+  const pair = (b, note = "") => `<span class="pair"><i style="background:${top[1]}"></i><i style="background:${CL[b][1]}"></i><span><b>${CL[b][0]}</b>${note ? `<em>${esc(note)}</em>` : ""}</span></span>`;
+  return `
+    <div class="cchips">${Object.keys(MATCH).map(k => `<button class="cchip ${k === sel ? "on" : ""}" data-ct="${k}"><i style="background:${CL[k][1]}"></i>${CL[k][0]}</button>`).join("")}</div>
+    <div class="ct-sec"><div class="sub-label">최고의 조합 — ${top[0]} 상의</div>
+      <div class="mini-grid">${m.best.map(b => `<div class="mini"><div class="board">${miniLook(top[1], b)}</div><b>${CL[b][0]}</b></div>`).join("")}</div></div>
+    <div class="ct-sec"><div class="sub-label">무난한 조합</div><div class="pairs">${m.good.map(b => pair(b)).join("")}</div></div>
+    <div class="ct-sec"><div class="sub-label">피하면 좋은 조합</div><div class="pairs avoid">${m.avoid.map(([b, why]) => pair(b, why)).join("")}</div></div>
+    <div class="rec-tip">${esc(m.tip)}</div>`;
+}
+
+function renderGuideList() {
+  $("#guideList").innerHTML = GUIDES.map((g, i) => {
+    const cover = g.custom
+      ? `<div class="gc-swatches">${["white", "navy", "beige", "charcoal", "sky", "olive", "brown"].map(k => `<i style="background:${CL[k][1]}"></i>`).join("")}</div>`
+      : `<div class="board">${lookSVG(g.looks[0].visual)}</div>`;
+    return `<button class="gcard" data-guide="${g.id}" style="animation-delay:${i * 80}ms">
+      <div class="gc-cover">${cover}</div>
+      <div class="gc-body"><em>${pad(i + 1)}</em><span class="eyebrow">${g.en}</span><b>${g.title}</b><p>${g.sub}</p><span class="gc-more">Read the story →</span></div>
+    </button>`;
+  }).join("");
+}
+
+function openGuide(id) {
+  const g = GUIDES.find(x => x.id === id); if (!g) return;
+  state.sheetId = null; $("#sheetDelete").hidden = true;
+  const idx = GUIDES.indexOf(g) + 1;
+  let html = `<div class="article-head"><div class="eyebrow">Style Guide · No. ${pad(idx)}</div><div class="art-en">${g.en}</div><h2 class="art-title">${g.title}</h2><p class="art-sub">${g.sub}</p></div>`;
+  if (g.custom) {
+    html += `<p class="dropcap">상의와 하의의 색만 잘 맞춰도 옷차림의 절반은 완성입니다. 오늘 입을 상의 색을 골라 보세요. 어울리는 하의와 피해야 할 조합을 바로 보여드립니다.</p>
+      <div class="sec"><div class="eyebrow">Colour Tool</div><div class="h2">상의 색을 골라 보세요</div><div id="ctool">${renderColorTool("white")}</div></div>
+      <div class="sec"><div class="eyebrow">Rules</div><div class="h2">실패 없는 색 조합 6원칙</div><ol class="list">${COLOR_RULES.map(([t, b]) => `<li><b class="pt">${t}</b>${b}</li>`).join("")}</ol></div>`;
+  } else {
+    html += `<p class="dropcap">${g.intro}</p>
+      <div class="sec"><div class="eyebrow">Key Points</div><div class="h2">이것만 기억하세요</div><ol class="list">${g.points.map(([t, b]) => `<li><b class="pt">${t}</b>${b}</li>`).join("")}</ol></div>
+      <div class="sec"><div class="eyebrow">Example Looks</div><div class="h2">이렇게 입어 보세요</div>${renderLooks(g.looks, false, "guide|" + g.id)}</div>`;
+  }
+  const body = $("#sheetBody"); body.innerHTML = html;
+  $("#sheet").scrollTop = 0; $("#sheet").classList.add("open"); document.body.style.overflow = "hidden";
+  hydratePhotos(body);
+}
+$("#guideList").addEventListener("click", e => { const b = e.target.closest("[data-guide]"); if (b) openGuide(b.dataset.guide); });
+$("#sheetBody").addEventListener("click", e => {
+  const c = e.target.closest("[data-ct]"); if (!c) return;
+  $("#ctool").innerHTML = renderColorTool(c.dataset.ct);
+});
+
+/* ---------------- navigation ---------------- */
+function go(view) {
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "view-" + view));
+  const tab = view === "result" ? "today" : view;
+  document.querySelectorAll(".tabbar button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  if (view === "today" && !state.recLoading) autoRecOncePerDay();
+  if (view === "diary") renderDiary();
+  if (view === "settings") loadSettings();
+  if (view === "guide") renderGuideList();
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+document.querySelector(".tabbar").addEventListener("click", e => {
+  const b = e.target.closest("[data-tab]"); if (!b) return;
+  // 결과 화면을 보고 있다가 '오늘'을 다시 누르면 결과 유지
+  if (b.dataset.tab === "today" && $("#view-result").classList.contains("on")) return;
+  go(b.dataset.tab);
+});
+
+/* ---------------- init ---------------- */
+$("#issueNo").textContent = "No. " + String(Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5)).padStart(3, "0");
+$("#mastDate").textContent = `${now.getFullYear()}. ${pad(now.getMonth()+1)}. ${pad(now.getDate())} — ${DAYS_EN[now.getDay()]}`;
+renderOccasion();
+renderCondition();
+renderSlots();
+renderRec();
+loadWeather().then(autoRecOncePerDay);
+if (!LS.get("df_key", "")) setTimeout(() => toast("처음이시면 설정에서 API 키를 입력해 주세요", 4000), 800);
+</script>
+</body>
+</html>
