@@ -1479,7 +1479,7 @@ $("#verifyGKey").addEventListener("click", async () => {
     const names = (j.models || []).map(m => String(m.name || "").replace(/^models\//, ""));
     const imgModels = names.filter(n => /image|banana/i.test(n));
     out.innerHTML = names.includes(model)
-      ? `<span style="color:var(--ok)">✓ 정상입니다 — ${esc(model)} 사용 가능. 키를 저장했습니다.</span>`
+      ? `<span style="color:var(--ok)">✓ 키 정상 — ${esc(model)} 확인. 키를 저장했습니다.</span><br><span style="font-size:.85em;opacity:.7">※ 이 검증은 키·모델 존재만 확인해요. 이미지 생성은 결제가 연결된 프로젝트의 키여야 동작합니다(무료 등급은 한도 0).</span>`
       : `<span style="color:var(--accent)">✓ 키는 정상이라 저장했어요. 다만 목록에서 ${esc(model)}을(를) 찾지 못했어요.${imgModels.length ? ` 이 키로 보이는 이미지 모델: ${esc(imgModels.join(", "))}` : ""}</span>`;
   } catch (err) {
     out.innerHTML = `<span class="danger">✕ ${esc(err instanceof TypeError ? "네트워크 연결을 확인해 주세요." : err.message)}</span>`;
@@ -1529,8 +1529,11 @@ async function generateLookPhoto(look) {
     console.error("Gemini 429", j);
     const msg = j.error?.message || "";
     const retry = (j.error?.details || []).find(d => d.retryDelay)?.retryDelay;
-    if (/limit:\s*0\b|free[_ ]?tier/i.test(msg))
-      throw new Error("이 Gemini 키는 무료 등급이라 이미지 생성 한도가 0이에요. AI Studio에서 결제(Billing)를 연결하면 사진을 만들 수 있어요.");
+    if (/limit:\s*0\b/i.test(msg)) {
+      const metric = (msg.match(/metric:\s*([^\s,]+)/i) || [])[1] || "";
+      const mdl = (msg.match(/model:\s*([^\s,]+)/i) || [])[1] || "";
+      throw new Error(`이 키의 Google Cloud 프로젝트는 이미지 생성 한도가 0이에요(무료 등급). AI Studio → Billing에서 '이 키가 속한 프로젝트'에 결제를 연결한 뒤 몇 분 후 다시 시도해 주세요.${mdl ? ` [모델: ${mdl}]` : ""}${metric ? ` [${metric.split("/").pop()}]` : ""}`);
+    }
     throw new Error(`Gemini 사용 한도 초과 (429)${retry ? ` · ${retry} 후 다시 시도` : ""} — ${msg.slice(0, 160) || "잠시 후 다시 시도해 주세요."}`);
   }
   if (!r.ok) { console.error("Gemini error", r.status, j); throw new Error(`이미지 생성 실패 (${r.status}) ${j.error?.message?.slice(0, 160) || "잠시 후 다시 시도해 주세요."}`); }
